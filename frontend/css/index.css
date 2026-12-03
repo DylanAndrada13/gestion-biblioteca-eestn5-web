@@ -312,3 +312,25 @@ tbody td {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* --- Identidad: mismas formas que el resto de la app --- */
+.tarjeta,
+.tarjeta-metrica,
+.tarjeta-acciones-rapidas,
+.panel-usuarios,
+.resumen-usuario {
+    border-radius: var(--radio-panel);
+}
+
+.tarjeta-metrica strong,
+.resumen-usuario-texto strong {
+    font-family: var(--fuente-titulo);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    .rejilla-acciones-mini {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

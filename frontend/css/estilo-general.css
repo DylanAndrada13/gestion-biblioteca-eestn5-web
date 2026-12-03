@@ -18,13 +18,13 @@
     color-scheme: dark;
 
     /* --- Fondos --- */
-    --fondo-principal: #070d1b;
-    --fondo-sidebar: #0b1329;
-    --fondo-tarjeta: #111c34;
-    --fondo-tarjeta-hover: #162442;
-    --fondo-campo: #0b1428;
-    --fondo-hundido: rgba(7, 13, 27, .45);
-    --borde-tarjeta: #1e2a4a;
+    --fondo-principal: #11172a;
+    --fondo-sidebar: #171e36;
+    --fondo-tarjeta: #1c2442;
+    --fondo-tarjeta-hover: #242e52;
+    --fondo-campo: #131a31;
+    --fondo-hundido: rgba(10, 14, 28, .45);
+    --borde-tarjeta: #2e3962;
 
     /* --- Superficies translúcidas (hover, filas, etc.) --- */
     --superficie-sutil: rgba(255, 255, 255, .02);
@@ -35,12 +35,12 @@
     /* --- Azules --- */
     --azul-50: #1e3a8a;
     --azul-100: #1d4ed8;
-    --azul-400: #3b82f6;
-    --azul-500: #60a5fa;
-    --azul-600: #93c5fd;
-    --azul-700: #2563eb;
-    --azul-suave: rgba(59, 130, 246, .12);
-    --azul-suave-borde: rgba(59, 130, 246, .45);
+    --azul-400: #7b93f7;
+    --azul-500: #9db0ff;
+    --azul-600: #bcc9ff;
+    --azul-700: #3b57d9;
+    --azul-suave: rgba(123, 147, 247, .14);
+    --azul-suave-borde: rgba(123, 147, 247, .45);
 
     /* --- Rojos --- */
     --rojo-500: #ef4444;
@@ -62,13 +62,13 @@
     /* --- Textos --- */
     --blanco: #ffffff;
     --texto-fuerte: #ffffff;
-    --texto-principal: #f8fafc;
-    --texto-secundario: #94a3b8;
-    --texto-mutado: #64748b;
+    --texto-principal: #f3f4fa;
+    --texto-secundario: #aab3d2;
+    --texto-mutado: #838db2;
 
     /* --- Menú lateral: elemento activo (rojo vino) --- */
-    --nav-activo-fondo: linear-gradient(90deg, #7f1d1d 0%, #450a0a 100%);
-    --nav-activo-borde: var(--rojo-500);
+    --nav-activo-fondo: #7a2238;
+    --nav-activo-borde: #e0728b;
     --nav-activo-texto: #ffffff;
 
     /* --- Sombras y velos --- */
@@ -80,6 +80,13 @@
     /* --- Medidas del menú lateral --- */
     --ancho-sidebar: 270px;
     --ancho-sidebar-compacta: 76px;
+
+    /* --- Letras y formas --- */
+    --fuente-titulo: "Bricolage Grotesque", "Source Sans 3", sans-serif;
+    --fuente-texto: "Source Sans 3", system-ui, sans-serif;
+    --lomo: #a8324c;
+    --radio-panel: 16px;
+    --radio-control: 10px;
 }
 
 
@@ -91,27 +98,27 @@
 .modo-claro {
     color-scheme: light;
 
-    --fondo-principal: #f5f7fa;
+    --fondo-principal: #f1f2f7;
     --fondo-sidebar: #ffffff;
     --fondo-tarjeta: #ffffff;
-    --fondo-tarjeta-hover: #f1f5f9;
+    --fondo-tarjeta-hover: #eef0f8;
     --fondo-campo: #ffffff;
     --fondo-hundido: #f8fafc;
-    --borde-tarjeta: #e2e8f0;
+    --borde-tarjeta: #dbdfec;
 
     --superficie-sutil: #f8fafc;
     --superficie-hover: #f1f5f9;
     --superficie-activa: #e2e8f0;
     --linea-sutil: #eef2f7;
 
-    --azul-50: #eaf3ff;
-    --azul-100: #0052cc;
-    --azul-400: #1677ff;
-    --azul-500: #0066ff;
-    --azul-600: #0052cc;
-    --azul-700: #0066ff;
-    --azul-suave: #eaf3ff;
-    --azul-suave-borde: #9fc5ff;
+    --azul-50: #e9edfc;
+    --azul-100: #1c339b;
+    --azul-400: #3552d0;
+    --azul-500: #2a45bd;
+    --azul-600: #1c339b;
+    --azul-700: #2a45bd;
+    --azul-suave: #e9edfc;
+    --azul-suave-borde: #aebbee;
 
     --rojo-500: #dc2626;
     --rojo-600: #b91c1c;
@@ -127,14 +134,14 @@
     --verde-fondo: #dcfce7;
     --verde-borde: #a7e3bb;
 
-    --texto-fuerte: #0f172a;
-    --texto-principal: #1e293b;
-    --texto-secundario: #475569;
-    --texto-mutado: #64748b;
+    --texto-fuerte: #131833;
+    --texto-principal: #1d2342;
+    --texto-secundario: #475075;
+    --texto-mutado: #626a8c;
 
-    --nav-activo-fondo: #fff0f0;
-    --nav-activo-borde: #d90000;
-    --nav-activo-texto: #8f0000;
+    --nav-activo-fondo: #f8e7eb;
+    --nav-activo-borde: #8f1d35;
+    --nav-activo-texto: #7a152b;
 
     --overlay: rgba(15, 23, 42, .45);
     --sombra-menu: 0 18px 45px rgba(15, 23, 42, .14);
@@ -159,7 +166,7 @@ html {
 }
 
 body {
-    font-family: "Inter", sans-serif;
+    font-family: var(--fuente-texto);
     background: var(--fondo-principal);
     color: var(--texto-principal);
     display: flex;
@@ -801,32 +808,30 @@ button.switch-tema:focus-visible {
 
 @media (max-width: 1024px) {
 
-    body {
-        flex-direction: column;
-    }
-
+    body,
     .layout-dashboard {
         flex-direction: column;
     }
 
-    /* En pantallas chicas la barra pasa arriba, en fila (también la compacta) */
+    /* En celulares y tablets el menú queda fijo ABAJO, como en una app */
     .sidebar,
     .menu-compacto .sidebar,
     .menu-compacto .sidebar:hover,
     .menu-compacto .sidebar:focus-within {
-        position: static;
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 60;
         width: 100%;
         height: auto;
         flex-direction: row;
-        overflow-x: auto;
-        padding: 12px 16px;
-        box-shadow: none;
+        overflow: visible;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
         border-right: none;
-        border-bottom: 1px solid var(--borde-tarjeta);
-    }
-
-    .menu-compacto .contenido-principal {
-        margin-left: 0;
+        border-top: 1px solid var(--borde-tarjeta);
+        box-shadow: 0 -8px 24px rgba(5, 8, 20, .18);
     }
 
     .sidebar-logo {
@@ -834,46 +839,72 @@ button.switch-tema:focus-visible {
     }
 
     .sidebar-nav {
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
         flex-direction: row;
+        gap: 2px;
+    }
+
+    .nav-item,
+    .menu-compacto .nav-item {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 52px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 2px;
+        border-left: none;
+        border-radius: 12px;
+        font-size: 12px;
     }
 
     .menu-compacto .nav-item span {
         opacity: 1;
     }
 
-    .nav-item,
-    .menu-compacto .nav-item {
-        padding: 10px 14px;
+    .nav-item span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
-    .encabezado-superior {
-        position: static;
+    .menu-compacto .contenido-principal {
+        margin-left: 0;
+    }
+
+    /* Lugar para que el menú no tape el final de la página */
+    .contenido-principal {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .aviso-flotante:not([hidden]) {
+        bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+        right: 16px;
     }
 }
 
 @media (max-width: 760px) {
 
     .contenedor {
-        padding: 24px 18px;
+        padding: 20px 16px;
     }
 
     .encabezado-superior {
-        position: relative;   /* referencia del botón "Instalar app" */
-        flex-wrap: wrap;
+        min-height: 60px;
         gap: 10px;
-        padding: 12px 16px;
+        padding: 8px 16px;
     }
 
     .encabezado-derecha {
-        width: 100%;
-        justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
+        margin-left: auto;
     }
 
+    /* En el celular la fecha y la hora ya están en el teléfono */
     .info-fecha-hora {
-        flex-wrap: wrap;
-        gap: 8px 16px;
-        font-size: 12px;
+        display: none;
     }
 
     .menu-perfil {
@@ -885,66 +916,102 @@ button.switch-tema:focus-visible {
         max-width: calc(100vw - 32px);
     }
 
-    /* "Instalar app" queda arriba a la derecha, a la altura de "Mi biblioteca" */
     .boton-instalar {
-        position: absolute;
-        top: 7px;
-        right: 16px;
-        padding: 7px 12px;
-    }
-
-    .nombre-perfil {
-        font-size: 13px;
-    }
-
-    /* Menú en fila: los 3 botones se reparten el ancho (sin scroll de costado) */
-    .sidebar,
-    .menu-compacto .sidebar,
-    .menu-compacto .sidebar:hover,
-    .menu-compacto .sidebar:focus-within {
-        overflow-x: visible;
         padding: 8px 12px;
     }
 
-    .sidebar-nav {
-        width: 100%;
-        gap: 4px;
-    }
-
-    .nav-item,
-    .menu-compacto .nav-item {
-        flex: 1 1 0;
-        min-width: 0;
-        justify-content: center;
-        gap: 8px;
-        padding: 10px 8px;
-        border-left: none;
-        border-bottom: 3px solid transparent;
-    }
-
-    .nav-item.activo {
-        border-bottom-color: var(--nav-activo-borde);
+    .boton-principal,
+    .boton-secundario,
+    .boton-peligro {
+        min-height: 44px;
     }
 }
 
 @media (max-width: 480px) {
 
-    .nombre-perfil {
+    .nombre-perfil,
+    .flecha-perfil {
         display: none;
     }
 
-    /* Ícono arriba y texto abajo, como la barra de una app */
     .nav-item,
     .menu-compacto .nav-item {
-        flex-direction: column;
-        gap: 4px;
-        padding: 8px 4px;
         font-size: 11px;
     }
+}
 
-    .nav-item span {
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
+
+/* =========================================================
+   10. IDENTIDAD: títulos, lomo bordó y formas
+========================================================= */
+
+body {
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+h1, h2, h3,
+.titulo-encabezado,
+.texto-logo-login {
+    font-family: var(--fuente-titulo);
+    letter-spacing: -.015em;
+}
+
+/* El filo bordó de la izquierda imita el lomo de un libro */
+.encabezado-superior {
+    box-shadow: inset 4px 0 0 var(--lomo);
+}
+
+.titulo-encabezado {
+    font-size: 18px;
+}
+
+.sidebar-logo-icono {
+    background: var(--lomo);
+    border-radius: 4px 10px 10px 4px;
+}
+
+.nav-item {
+    border-radius: var(--radio-control);
+}
+
+.boton-principal,
+.boton-secundario,
+.boton-peligro,
+.boton-icono {
+    border-radius: var(--radio-control);
+    font-size: 14px;
+}
+
+.boton-principal:active,
+.boton-secundario:active,
+.boton-peligro:active {
+    transform: translateY(1px);
+}
+
+.contenedor h1 {
+    font-weight: 800;
+}
+
+table th {
+    font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
     }
+}
+
+/* Los títulos largos se cortan con "..." en vez de ensanchar la pantalla */
+.contenido-principal {
+    min-width: 0;
+}
+
+.titulo-encabezado {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }

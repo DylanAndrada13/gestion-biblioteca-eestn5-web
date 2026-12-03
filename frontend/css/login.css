@@ -220,7 +220,7 @@
     outline: none;
     background: transparent;
     color: var(--texto-principal);
-    font-family: "Inter", sans-serif;
+    font-family: var(--fuente-texto);
     font-size: 14px;
 }
 
@@ -280,7 +280,7 @@
     border-radius: 7px;
     background: var(--azul-700);
     color: var(--blanco);
-    font-family: "Inter", sans-serif;
+    font-family: var(--fuente-texto);
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
@@ -418,7 +418,7 @@
     outline: none;
     background: transparent;
     color: var(--texto-principal);
-    font-family: "Inter", sans-serif;
+    font-family: var(--fuente-texto);
     font-size: 14px;
 }
 
@@ -447,4 +447,36 @@
 .aviso-registro[hidden],
 #formularioRegistro[hidden] {
     display: none;
+}
+
+
+/* --- Identidad: la tarjeta tiene el lomo de un libro --- */
+.tarjeta-login {
+    border-radius: 6px 20px 20px 6px;
+    border-left: 10px solid var(--lomo);
+}
+
+.icono-logo-login {
+    background: var(--lomo);
+    border-radius: 4px 10px 10px 4px;
+}
+
+.cabecera-login h1 {
+    font-size: clamp(28px, 6vw, 34px);
+}
+
+.cabecera-login p,
+.grupo-entrada label,
+.contenedor-entrada input,
+.contenedor-entrada select {
+    font-size: 16px;
+}
+
+.contenedor-entrada,
+.boton-login {
+    border-radius: var(--radio-control);
+}
+
+.boton-login {
+    font-size: 16px;
 }

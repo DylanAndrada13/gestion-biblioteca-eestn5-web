@@ -261,3 +261,121 @@
     margin-top: 8px;
 }
 
+
+/* =========================================================
+   ESTANTE: cada libro se ve como un libro (tapa + lomo).
+   Sin foto de portada se dibuja una tapa con el título.
+========================================================= */
+
+.grilla-libros {
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 28px 18px;
+}
+
+.tarjeta-libro {
+    gap: 12px;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.tarjeta-libro:hover {
+    transform: none;
+}
+
+.tapa {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    padding: 18px 14px 16px 22px;
+    border-radius: 3px 10px 10px 3px;
+    background: var(--tapa, #2c3f86);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(5, 8, 20, .28);
+    transition: transform .2s ease;
+}
+
+.tarjeta-libro:hover .tapa {
+    transform: translateY(-4px);
+}
+
+/* Lomo y pliegue */
+.tapa::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    width: 12px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, .34), rgba(255, 255, 255, .16) 75%, rgba(0, 0, 0, .12));
+}
+
+.tono-0 { --tapa: #2c3f86; }
+.tono-1 { --tapa: #7a2238; }
+.tono-2 { --tapa: #1f5c55; }
+.tono-3 { --tapa: #7b4a14; }
+.tono-4 { --tapa: #4c2f6e; }
+.tono-5 { --tapa: #33415c; }
+
+.tapa strong {
+    font-family: var(--fuente-titulo);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    overflow: hidden;
+}
+
+.tapa span {
+    font-size: 13px;
+    opacity: .85;
+}
+
+.tapa img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tarjeta-libro h3 {
+    font-size: 16px;
+}
+
+.tarjeta-libro p {
+    font-size: 14px;
+}
+
+.tarjeta-libro small {
+    font-size: 12px;
+}
+
+.tarjeta-libro .etiqueta {
+    align-self: flex-start;
+}
+
+@media (max-width: 760px) {
+    .grilla-libros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 14px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tapa {
+        padding: 14px 10px 12px 20px;
+    }
+
+    .tapa strong {
+        font-size: 16px;
+        hyphens: auto;
+    }
+}

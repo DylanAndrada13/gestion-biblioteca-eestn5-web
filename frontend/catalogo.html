@@ -9,7 +9,7 @@
 
     <!-- PWA (clase 07): manifiesto, color de la barra de estado y soporte para iOS -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0b1329">
+    <meta name="theme-color" content="#171e36">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Biblioteca">
@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
 
@@ -69,9 +69,9 @@
                     <span>Catálogo</span>
                 </a>
 
-                <a href="configuracion.html" class="nav-item" title="Configuración">
+                <a href="configuracion.html" class="nav-item" title="Ajustes">
                     <i data-lucide="settings"></i>
-                    <span>Configuración</span>
+                    <span>Ajustes</span>
                 </a>
 
             </nav>
@@ -203,13 +203,16 @@
                             <div class="panel-icono"><i data-lucide="search"></i></div>
                             <div>
                                 <h2 id="tituloBuscador">Buscar libros <span class="contador-panel" id="totalLibros">0</span></h2>
-                                <p>Combiná los filtros: título o autor, categoría y solo los que están disponibles.</p>
+                                <p>Filtrá por título, autor o categoría. Se muestran de a 12.</p>
                             </div>
                         </div>
                     </div>
 
                     <form id="formularioFiltros" class="barra-filtros" role="search">
                         <input type="search" name="texto" class="filtro ancho" placeholder="Título o autor..." aria-label="Buscar por título o autor">
+                        <select name="autor" id="filtroAutor" class="filtro" aria-label="Filtrar por autor">
+                            <option value="">Todos los autores</option>
+                        </select>
                         <select name="categoria" class="filtro" aria-label="Filtrar por categoría" data-categorias>
                             <option value="0">Todas las categorías</option>
                         </select>
@@ -218,6 +221,11 @@
 
                     <div class="grilla-libros" id="grillaLibros" aria-live="polite">
                         <p class="panel-vacio">Cargando catálogo...</p>
+                    </div>
+
+                    <div class="mostrar-mas">
+                        <span id="textoMostrados" aria-live="polite"></span>
+                        <button type="button" class="boton-secundario" id="botonMas" hidden>Mostrar más libros</button>
                     </div>
 
                 </section>
