@@ -218,6 +218,32 @@
                     </article>
                 </section>
 
+                <!-- SOLICITUDES DE REGISTRO (js/solicitudes.js): solo se ve si hay pendientes -->
+                <section class="panel-usuarios panel-solicitudes" id="panelSolicitudes" aria-labelledby="tituloSolicitudes" hidden>
+                    <div class="panel-usuarios-cabecera">
+                        <div>
+                            <h2 id="tituloSolicitudes">Solicitudes de registro</h2>
+                            <p id="textoSolicitudes">Alumnos que esperan que aceptes su cuenta.</p>
+                        </div>
+                    </div>
+                    <div class="tabla-usuarios-contenedor">
+                        <table class="tabla-usuarios">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Alumno</th>
+                                    <th scope="col">DNI</th>
+                                    <th scope="col">Curso</th>
+                                    <th scope="col">Teléfono</th>
+                                    <th scope="col">Dirección</th>
+                                    <th scope="col">Pedida</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoSolicitudes"></tbody>
+                        </table>
+                    </div>
+                </section>
+
                 <!-- LISTADO -->
                 <section class="panel-usuarios" aria-labelledby="tituloListado">
 
@@ -439,6 +465,7 @@
     <!-- Sesión y encabezado + gestión de usuarios -->
     <script type="module" src="js/sesion.js"></script>
     <script type="module" src="js/usuarios.js"></script>
+    <script type="module" src="js/solicitudes.js"></script>
 
     <script>
         window.lucide?.createIcons();

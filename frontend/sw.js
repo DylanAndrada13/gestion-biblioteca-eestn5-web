@@ -8,7 +8,7 @@
    para que los celulares descarguen los archivos nuevos.
    ========================================================================== */
 
-const CACHE_NAME = "biblioteca-app-v5";   // App Shell (HTML, CSS, JS, íconos)
+const CACHE_NAME = "biblioteca-app-v6";   // App Shell (HTML, CSS, JS, íconos)
 const CACHE_API = "biblioteca-api-v1";    // últimas respuestas GET de la API
 
 // App Shell: lo mínimo para dibujar la app sin internet.
@@ -24,6 +24,7 @@ const RECURSOS_APP_SHELL = [
     "catalogo.html",
     "configuracion.html",
     "usuarios.html",
+    "registro.html",
     "manifest.json",
     "assets/icons/icon-192x192.png",
     "assets/icons/icon-512x512.png",
@@ -61,7 +62,10 @@ const RECURSOS_APP_SHELL = [
     "js/usuarios.js",
     "js/usuarios-ui.js",
     "js/usuarios-dialogos.js",
-    "js/usuarios-estado.js"
+    "js/usuarios-estado.js",
+    "js/menu-acciones.js",
+    "js/registro.js",
+    "js/solicitudes.js"
 ];
 
 

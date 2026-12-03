@@ -959,3 +959,18 @@
     }
 
 }
+
+
+/* --- Solicitudes de registro --- */
+.panel-solicitudes {
+    margin-bottom: 24px;
+}
+
+.panel-solicitudes[hidden] {
+    display: none;
+}
+
+.acciones-solicitud {
+    display: flex;
+    gap: 8px;
+}
