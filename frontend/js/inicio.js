@@ -4,7 +4,7 @@
    - Últimos préstamos ...... GET /api/prestamos?limite=5  (solo lectura)
    ========================================================================== */
 
-import { obtenerMetricas, obtenerUltimosPrestamos } from "./api.js";
+import { obtenerMetricas, obtenerUltimosPrestamos, listarSolicitudes } from "./api.js";
 import { crearFilaPrestamoHTML, crearFilaMensajeHTML } from "./ui.js";
 
 
@@ -53,5 +53,16 @@ async function cargarPrestamos() {
 }
 
 
-// 🚀 4. Inicialización (las dos consultas viajan en paralelo)
-Promise.all([cargarMetricas(), cargarPrestamos()]);
+// Cuántos registros esperan respuesta: "(3)" al lado de la acción rápida
+async function cargarSolicitudes() {
+    try {
+        const { payload } = await listarSolicitudes();
+        document.querySelector("#total-solicitudes").textContent = payload.length ? `(${payload.length})` : "";
+    } catch (error) {
+        // Es solo un contador: si falla, la acción rápida sigue funcionando
+    }
+}
+
+
+// 🚀 4. Inicialización (las consultas viajan en paralelo)
+Promise.all([cargarMetricas(), cargarPrestamos(), cargarSolicitudes()]);

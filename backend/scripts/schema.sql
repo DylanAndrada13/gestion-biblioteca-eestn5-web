@@ -39,6 +39,25 @@ CREATE TABLE IF NOT EXISTS usuarios (
         ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Pedidos de cuenta de alumnos: esperan que la administración los acepte o rechace.
+-- Van aparte de "usuarios": hasta que se aceptan no pueden entrar ni aparecen en los listados.
+CREATE TABLE IF NOT EXISTS solicitudes_registro (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    dni VARCHAR(10) NOT NULL,
+    nombre_completo VARCHAR(120) NOT NULL,
+    curso_id SMALLINT UNSIGNED NOT NULL,
+    correo VARCHAR(120) NOT NULL,
+    telefono VARCHAR(30) NOT NULL,
+    direccion VARCHAR(150) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    fecha_solicitud DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_solicitudes_dni (dni),
+    UNIQUE KEY uq_solicitudes_correo (correo),
+    CONSTRAINT fk_solicitudes_curso FOREIGN KEY (curso_id) REFERENCES cursos (id)
+        ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS categorias (
     id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(60) NOT NULL,

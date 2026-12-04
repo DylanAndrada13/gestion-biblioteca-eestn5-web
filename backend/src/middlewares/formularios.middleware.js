@@ -54,6 +54,34 @@ export const validarUsuario = (req, res, next) => {
     next();
 };
 
+/* --- Registro de alumno: { nombre_completo, dni, curso, correo, telefono, direccion, clave, confirmacion } --- */
+export const validarRegistro = (req, res, next) => {
+    const body = req.body ?? {};
+    // Solo se toman estos campos: el rol NO se puede elegir desde afuera
+    const datos = {
+        nombre_completo: limpiar(body.nombre_completo),
+        dni: limpiarDni(body.dni),
+        curso: limpiar(body.curso),
+        correo: limpiar(body.correo).toLowerCase(),
+        telefono: limpiar(body.telefono),
+        direccion: limpiar(body.direccion),
+        clave: String(body.clave ?? "")
+    };
+    const campos = {};
+
+    revisarContacto(datos, campos);
+
+    if (!esDniValido(datos.dni)) campos.dni = "El DNI tiene que tener entre 7 y 8 números.";
+    if (!datos.curso || datos.curso.length > 30) campos.curso = "Elegí tu curso.";
+    if (claveInvalida(datos.clave)) campos.clave = "La contraseña tiene que tener entre 6 y 72 caracteres.";
+    if (String(body.confirmacion ?? "") !== datos.clave) campos.confirmacion = "Las contraseñas no coinciden.";
+
+    if (Object.keys(campos).length > 0) return rechazar(res, campos);
+
+    req.body = datos;
+    next();
+};
+
 /* --- Mi perfil: { nombre_completo, correo, telefono, direccion } --- */
 export const validarPerfil = (req, res, next) => {
     const body = req.body ?? {};

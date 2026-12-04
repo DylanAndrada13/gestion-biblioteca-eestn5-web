@@ -44,6 +44,13 @@ async function pedir(ruta, metodo = "GET", datos = null) {
 export const iniciarSesion = (dni, clave) => pedir("/auth/login", "POST", { dni, clave });
 export const obtenerSesionActual = () => pedir("/auth/perfil");
 
+// --- Registro de alumnos ---
+export const obtenerCursosRegistro = () => pedir("/auth/cursos");
+export const solicitarRegistro = (datos) => pedir("/auth/registro", "POST", datos);
+export const listarSolicitudes = () => pedir("/solicitudes");
+export const aceptarSolicitud = (id) => pedir(`/solicitudes/${id}/aceptar`, "POST");
+export const rechazarSolicitud = (id) => pedir(`/solicitudes/${id}`, "DELETE");
+
 // --- Inicio del administrador / Dashboard ---
 export const obtenerMetricas = () => pedir("/dashboard");   // { libros_total, prestamos_activos, alumnos_morosos }
 export const obtenerUltimosPrestamos = (limite = 5) => pedir(`/prestamos?limite=${limite}`);

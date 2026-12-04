@@ -28,7 +28,9 @@ const btnCancelarReserva = document.querySelector("#btnCancelarReserva");
 const btnConfirmarReserva = document.querySelector("#btnConfirmarReserva");
 
 // 🧠 2. Estado
+const POR_TANDA = 12;          // no se dibuja todo el catálogo de una
 let libros = [];
+let cantidadVisible = POR_TANDA;
 let perfilAlumno = null;
 
 // Texto sin tildes ni mayúsculas: "Física" encuentra "fisica"
@@ -44,19 +46,31 @@ function calcularFechaSugerida(dias = 7) {
 
 // 🎨 3. Funciones de UI
 function mostrarLibros() {
-    const { texto, categoria, disponibles } = Object.fromEntries(new FormData(formularioFiltros));
+    const { texto, autor, categoria, disponibles } = Object.fromEntries(new FormData(formularioFiltros));
     const buscado = normalizar(texto);
 
     const filtrados = libros.filter((l) =>
         normalizar(`${l.titulo} ${l.autores}`).includes(buscado)
+        && (!autor || l.autores === autor)
         && (categoria === "0" || l.categoria_id === Number(categoria))
         && (!disponibles || l.stock_reservable > 0));
 
     grilla.innerHTML = filtrados.length
-        ? filtrados.map(crearTarjetaLibroHTML).join("")
+        ? filtrados.slice(0, cantidadVisible).map(crearTarjetaLibroHTML).join("")
         : `<p class="panel-vacio">No encontramos libros con esa búsqueda.</p>`;
     document.querySelector("#totalLibros").textContent = filtrados.length;
+    document.querySelector("#textoMostrados").textContent = filtrados.length
+        ? `Mostrando ${Math.min(cantidadVisible, filtrados.length)} de ${filtrados.length}`
+        : "";
+    document.querySelector("#botonMas").hidden = filtrados.length <= cantidadVisible;
     window.lucide?.createIcons();
+}
+
+// Opciones del filtro por autor, a partir de los libros cargados
+function llenarAutores() {
+    const autores = [...new Set(libros.map((l) => l.autores).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+    document.querySelector("#filtroAutor").insertAdjacentHTML("beforeend",
+        autores.map((autor) => `<option value="${escapar(autor)}">${escapar(autor)}</option>`).join(""));
 }
 
 function abrirModalReserva(libroId, titulo) {
@@ -102,6 +116,7 @@ async function cargarCatalogo() {
         ]);
         libros = catalogo.payload;
         llenarCategorias(categorias.payload);
+        llenarAutores();
         mostrarLibros();
     } catch (error) {
         grilla.innerHTML = `<p class="panel-vacio">${escapar(error.status ? error.message : "No hay conexión con el servidor.")}</p>`;
@@ -109,7 +124,14 @@ async function cargarCatalogo() {
 }
 
 // 🖱️ 5. Eventos
-formularioFiltros.addEventListener("input", mostrarLibros);    // en vivo, sin botón "Buscar"
+formularioFiltros.addEventListener("input", () => {            // en vivo, sin botón "Buscar"
+    cantidadVisible = POR_TANDA;
+    mostrarLibros();
+});
+document.querySelector("#botonMas").addEventListener("click", () => {
+    cantidadVisible += POR_TANDA;
+    mostrarLibros();
+});
 formularioFiltros.addEventListener("submit", (evento) => evento.preventDefault());
 
 // Delegación de click para botón de reserva en la grilla de libros

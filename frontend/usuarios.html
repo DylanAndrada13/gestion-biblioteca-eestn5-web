@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
 
@@ -60,9 +60,9 @@
                     <span>Usuarios</span>
                 </a>
 
-                <a href="pedidos.html" class="nav-item" title="Mesa de entrada">
+                <a href="pedidos.html" class="nav-item" title="Pedidos (mesa de entrada)">
                     <i data-lucide="book-open-check"></i>
-                    <span>Mesa de entrada</span>
+                    <span>Pedidos</span>
                 </a>
 
                 <a href="libros.html" class="nav-item" title="Libros">
@@ -75,9 +75,9 @@
                     <span>Reportes</span>
                 </a>
 
-                <a href="configuracion.html" class="nav-item" title="Configuración">
+                <a href="configuracion.html" class="nav-item" title="Ajustes">
                     <i data-lucide="settings"></i>
-                    <span>Configuración</span>
+                    <span>Ajustes</span>
                 </a>
 
             </nav>
@@ -216,6 +216,32 @@
                             <strong id="totalInactivos">—</strong>
                         </div>
                     </article>
+                </section>
+
+                <!-- SOLICITUDES DE REGISTRO (js/solicitudes.js): solo se ve si hay pendientes -->
+                <section class="panel-usuarios panel-solicitudes" id="panelSolicitudes" aria-labelledby="tituloSolicitudes" hidden>
+                    <div class="panel-usuarios-cabecera">
+                        <div>
+                            <h2 id="tituloSolicitudes">Solicitudes de registro</h2>
+                            <p id="textoSolicitudes">Alumnos que esperan que aceptes su cuenta.</p>
+                        </div>
+                    </div>
+                    <div class="tabla-usuarios-contenedor">
+                        <table class="tabla-usuarios">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Alumno</th>
+                                    <th scope="col">DNI</th>
+                                    <th scope="col">Curso</th>
+                                    <th scope="col">Teléfono</th>
+                                    <th scope="col">Dirección</th>
+                                    <th scope="col">Pedida</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoSolicitudes"></tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- LISTADO -->
@@ -439,6 +465,7 @@
     <!-- Sesión y encabezado + gestión de usuarios -->
     <script type="module" src="js/sesion.js"></script>
     <script type="module" src="js/usuarios.js"></script>
+    <script type="module" src="js/solicitudes.js"></script>
 
     <script>
         window.lucide?.createIcons();

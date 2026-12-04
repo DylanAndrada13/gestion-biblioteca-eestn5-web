@@ -8,6 +8,7 @@ import { getUsuarioLogin } from "../models/usuario.models.js";
 import { JWT_SECRET, JWT_DURACION, ROLES_APP } from "../config/config.js";
 import { puedeEntrar } from "../middlewares/auth.middleware.js";
 import { error500 } from "./respuestas.js";
+import { getSolicitudPorDni } from "../models/solicitud.models.js";
 
 // Hash de relleno: si el DNI no existe igual se compara una clave (así no se puede adivinar qué DNI existe)
 const HASH_FALSO = bcrypt.hashSync("clave-inexistente", 10);
@@ -21,6 +22,14 @@ export const postLogin = async (req, res) => {
         // 1. Pedirle el usuario al Modelo y comparar la contraseña con el hash
         const usuario = await getUsuarioLogin(dni);
         const claveOk = await bcrypt.compare(clave, usuario?.password_hash ?? HASH_FALSO);
+
+        // Todavía no es usuario, pero su solicitud está esperando respuesta (y la clave es la correcta)
+        if (!usuario) {
+            const solicitud = await getSolicitudPorDni(dni);
+            if (solicitud && await bcrypt.compare(clave, solicitud.password_hash)) {
+                return res.status(403).json({ error: "Tu solicitud de registro todavía está pendiente de aprobación." });
+            }
+        }
 
         if (!usuario || !claveOk) {
             return res.status(401).json({ error: "DNI o contraseña incorrectos." });

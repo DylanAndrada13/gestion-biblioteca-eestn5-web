@@ -51,32 +51,34 @@ export function crearFilaLibroHTML(libro) {
         </tr>`;
 }
 
+// Color de la tapa dibujada: siempre el mismo para el mismo libro
+const TONOS = 6;
+
 /* --- Tarjeta del catálogo para alumnos y docentes (catalogo.html) --- */
 export function crearTarjetaLibroHTML(libro) {
     const [texto, clase] = estadoLibro(libro);
     const hayStock = libro.stock_reservable > 0;
-    const detalle = [libro.categoria, libro.editorial, libro.anio].filter(Boolean).map(escapar).join(" · ");
-    // Si el libro tiene portada, la imagen se dibuja encima del ícono; si no carga, se sigue viendo el ícono
+    const autores = escapar(libro.autores ?? "Sin autor");
+    // La foto se dibuja encima de la tapa con el título; si no carga, queda la tapa
     const portada = libro.portada_url ? `<img src="${escapar(libro.portada_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
 
     return `
         <article class="tarjeta-libro">
-            <div class="tarjeta-libro-portada"><i data-lucide="book-open"></i>${portada}</div>
+            <div class="tapa tono-${libro.id % TONOS}" aria-hidden="true">
+                <strong>${escapar(libro.titulo)}</strong>
+                <span>${autores}</span>
+                ${portada}
+            </div>
             <div class="tarjeta-libro-info">
                 <h3>${escapar(libro.titulo)}</h3>
-                <p>${escapar(libro.autores ?? "Sin autor")}</p>
-                <small>${detalle}</small>
+                <p>${autores}</p>
+                <small>${escapar(libro.categoria)}, ${libro.ejemplares_totales} ejemplar(es)</small>
             </div>
-            <div class="tarjeta-libro-pie">
-                <span class="etiqueta ${clase}">${hayStock ? `${texto} · ${libro.stock_reservable} libre/s` : texto}</span>
-                <small>${libro.ejemplares_totales} ejemplar(es) en la biblioteca</small>
-            </div>
+            <span class="etiqueta ${clase}">${hayStock ? `${texto} (${libro.stock_reservable})` : texto}</span>
             ${hayStock ? `
-            <div class="tarjeta-libro-acciones">
-                <button type="button" class="boton-principal boton-reservar" data-reservar-libro="${libro.id}" data-titulo="${escapar(libro.titulo)}" data-stock="${libro.stock_reservable}">
-                    <i data-lucide="bookmark-plus"></i>
-                    <span>Reservar</span>
-                </button>
-            </div>` : ""}
+            <button type="button" class="boton-principal boton-reservar" data-reservar-libro="${libro.id}" data-titulo="${escapar(libro.titulo)}" data-stock="${libro.stock_reservable}">
+                <i data-lucide="bookmark-plus"></i>
+                <span>Reservar</span>
+            </button>` : ""}
         </article>`;
 }
