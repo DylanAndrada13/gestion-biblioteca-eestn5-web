@@ -468,7 +468,7 @@
 .etiqueta.ambar  { color: #f59e0b; background: rgba(245, 158, 11, .12); }
 .etiqueta.gris   { color: var(--texto-secundario); background: var(--superficie-activa); }
 
-.modo-claro .etiqueta.ambar { color: #b45309; background: #fef3c7; }
+.modo-claro .etiqueta.ambar { color: #9a4a0b; background: #f4e8c9; }
 
 
 /* --- 8. Ventanas (dialog) --- */

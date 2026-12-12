@@ -91,55 +91,57 @@
 .modo-claro {
     color-scheme: light;
 
-    --fondo-principal: #f5f7fa;
-    --fondo-sidebar: #ffffff;
-    --fondo-tarjeta: #ffffff;
-    --fondo-tarjeta-hover: #f1f5f9;
-    --fondo-campo: #ffffff;
-    --fondo-hundido: #f8fafc;
-    --borde-tarjeta: #e2e8f0;
+    /* Claro suave: gris azulado de papel en vez de blanco puro,
+       y el azul y el vino de la marca en lugar de colores saturados */
+    --fondo-principal: #e3e7ef;
+    --fondo-sidebar: #edf0f5;
+    --fondo-tarjeta: #f3f5f9;
+    --fondo-tarjeta-hover: #e9edf4;
+    --fondo-campo: #e9edf4;
+    --fondo-hundido: #e9edf4;
+    --borde-tarjeta: #cfd6e3;
 
-    --superficie-sutil: #f8fafc;
-    --superficie-hover: #f1f5f9;
-    --superficie-activa: #e2e8f0;
-    --linea-sutil: #eef2f7;
+    --superficie-sutil: #e9edf4;
+    --superficie-hover: #e1e6ef;
+    --superficie-activa: #d5dce8;
+    --linea-sutil: #dce1ea;
 
-    --azul-50: #eaf3ff;
-    --azul-100: #0052cc;
-    --azul-400: #1677ff;
-    --azul-500: #0066ff;
-    --azul-600: #0052cc;
-    --azul-700: #0066ff;
-    --azul-suave: #eaf3ff;
-    --azul-suave-borde: #9fc5ff;
+    --azul-50: #dde3f5;
+    --azul-100: #34489e;
+    --azul-400: #4a62c4;
+    --azul-500: #3a52b0;
+    --azul-600: #2f4497;
+    --azul-700: #3a52b0;
+    --azul-suave: #dde3f5;
+    --azul-suave-borde: #a9b6e3;
 
-    --rojo-500: #dc2626;
-    --rojo-600: #b91c1c;
-    --rojo-fondo: #fee2e2;
-    --rojo-borde: #fecaca;
+    --rojo-500: #c0353f;
+    --rojo-600: #a12a33;
+    --rojo-fondo: #f3dcdf;
+    --rojo-borde: #e3b3b9;
 
-    --bordo-texto: #b50000;
-    --bordo-fondo: #fff0f0;
-    --bordo-fondo-fuerte: #ffd6d6;
-    --bordo-borde: #ffadad;
+    --bordo-texto: #7a2238;
+    --bordo-fondo: #efe0e4;
+    --bordo-fondo-fuerte: #e6cdd4;
+    --bordo-borde: #c992a0;
 
-    --verde-600: #16a34a;
-    --verde-fondo: #dcfce7;
-    --verde-borde: #a7e3bb;
+    --verde-600: #1f8a4c;
+    --verde-fondo: #d8eee0;
+    --verde-borde: #a6d3b6;
 
-    --texto-fuerte: #0f172a;
-    --texto-principal: #1e293b;
-    --texto-secundario: #475569;
-    --texto-mutado: #64748b;
+    --texto-fuerte: #1f2540;
+    --texto-principal: #2a3150;
+    --texto-secundario: #4a5272;
+    --texto-mutado: #5f6787;
 
-    --nav-activo-fondo: #fff0f0;
-    --nav-activo-borde: #d90000;
-    --nav-activo-texto: #8f0000;
+    --nav-activo-fondo: #e9d9de;
+    --nav-activo-borde: #a8455d;
+    --nav-activo-texto: #7a2238;
 
-    --overlay: rgba(15, 23, 42, .45);
-    --sombra-menu: 0 18px 45px rgba(15, 23, 42, .14);
-    --sombra-modal: 0 24px 60px rgba(15, 23, 42, .18);
-    --sombra-tarjeta: 0 1px 3px rgba(15, 23, 42, .06);
+    --overlay: rgba(31, 37, 64, .40);
+    --sombra-menu: 0 14px 36px rgba(31, 37, 64, .12);
+    --sombra-modal: 0 20px 50px rgba(31, 37, 64, .16);
+    --sombra-tarjeta: 0 1px 2px rgba(31, 37, 64, .05);
 }
 
 
