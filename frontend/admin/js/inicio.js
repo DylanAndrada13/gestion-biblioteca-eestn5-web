@@ -53,16 +53,15 @@ async function cargarPrestamos() {
 }
 
 
-// Cuántos registros esperan respuesta: "(3)" al lado de la acción rápida
+// Cantidad de solicitudes de registro esperando respuesta
 async function cargarSolicitudes() {
     try {
         const { payload } = await listarSolicitudes();
         document.querySelector("#total-solicitudes").textContent = payload.length ? `(${payload.length})` : "";
-    } catch (error) {
-        // Es solo un contador: si falla, la acción rápida sigue funcionando
+    } catch {
+        // Sin el número el acceso igual funciona
     }
 }
-
 
 // 🚀 4. Inicialización (las consultas viajan en paralelo)
 Promise.all([cargarMetricas(), cargarPrestamos(), cargarSolicitudes()]);

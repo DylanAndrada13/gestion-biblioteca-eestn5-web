@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Gestión del catálogo e inventario de libros de BiblioKennedy.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://biblioteca-kennedy.vercel.app/libros.html">
-    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="canonical" href="https://biblioteca-kennedy.vercel.app/admin/libros.html">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 
     <title>Gestión de Catálogo · BiblioKennedy</title>
 
@@ -25,12 +26,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
 
     <!-- Iconos Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 
 <body>
@@ -40,10 +41,10 @@
         <!-- BARRA LATERAL -->
         <aside class="sidebar">
 
-            <a href="panel.html" class="sidebar-logo" aria-label="Ir al inicio">
+            <a href="index.html" class="sidebar-logo" aria-label="Ir al inicio">
 
                 <div class="sidebar-logo-icono sidebar-logo-imagen">
-                    <img src="assets/marca/logo-256.png" alt="" width="38" height="38">
+                    <img src="../assets/marca/logo-256.png" alt="" width="38" height="38">
                 </div>
 
                 <div class="sidebar-logo-texto">
@@ -55,7 +56,7 @@
 
             <nav class="sidebar-nav" aria-label="Menú principal">
 
-                <a href="panel.html" class="nav-item" title="Inicio">
+                <a href="index.html" class="nav-item" title="Inicio">
                     <i data-lucide="house"></i>
                     <span>Inicio</span>
                 </a>
@@ -65,24 +66,18 @@
                     <span>Usuarios</span>
                 </a>
 
-                <a href="pedidos.html" class="nav-item" title="Pedidos (mesa de entrada)">
+                <a href="prestamos.html" class="nav-item" title="Préstamos">
                     <i data-lucide="book-open-check"></i>
-                    <span>Pedidos</span>
+                    <span>Préstamos</span>
                 </a>
 
                 <a href="libros.html" class="nav-item activo" aria-current="page" title="Libros">
                     <i data-lucide="book"></i>
                     <span>Libros</span>
                 </a>
-
-                <a href="reportes.html" class="nav-item" title="Reportes">
-                    <i data-lucide="chart-no-axes-column"></i>
-                    <span>Reportes</span>
-                </a>
-
-                <a href="configuracion.html" class="nav-item" title="Ajustes">
+                <a href="configuracion.html" class="nav-item" title="Configuración">
                     <i data-lucide="settings"></i>
-                    <span>Ajustes</span>
+                    <span>Configuración</span>
                 </a>
 
             </nav>
@@ -113,6 +108,51 @@
 
                     </div>
 
+                    <!-- CAMPANITA DE ACTIVIDAD (js/notificaciones.js) -->
+                    <div class="menu-notificaciones" data-menu-notificaciones hidden>
+
+                        <button
+                            type="button"
+                            class="boton-notificaciones"
+                            data-abrir-notificaciones
+                            aria-haspopup="dialog"
+                            aria-expanded="false"
+                            aria-controls="panelNotificaciones"
+                            aria-label="Ver actividad reciente"
+                        >
+                            <i data-lucide="bell"></i>
+                            <span class="contador-notificaciones" data-contador-notificaciones hidden>0</span>
+                        </button>
+
+                        <div
+                            class="panel-notificaciones"
+                            id="panelNotificaciones"
+                            role="dialog"
+                            aria-label="Actividad reciente"
+                            hidden
+                        >
+                            <div class="panel-notificaciones-cabecera">
+                                <div>
+                                    <strong>Actividad reciente</strong>
+                                    <span data-notificaciones-resumen>Sin movimientos</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="boton-actualizar-notificaciones"
+                                    data-actualizar-notificaciones
+                                    aria-label="Actualizar actividad"
+                                    title="Actualizar actividad"
+                                >
+                                    <i data-lucide="refresh-cw"></i>
+                                </button>
+                            </div>
+
+                            <ul class="lista-notificaciones" data-lista-notificaciones>
+                                <li class="notificacion-vacia">Cargando actividad...</li>
+                            </ul>
+                        </div>
+
+                    </div>
                     <!-- MENÚ DEL PERFIL (js/menu-perfil.js) -->
                     <div class="menu-perfil" data-menu-perfil>
 
@@ -260,10 +300,6 @@
                         </table>
                     </div>
 
-                    <div class="mostrar-mas">
-                        <button type="button" class="boton-secundario" id="botonMas" hidden>Mostrar más libros</button>
-                    </div>
-
                 </section>
             </main>
         </div>
@@ -316,6 +352,11 @@
                         <label for="campoAnio">Año de edición</label>
                         <input id="campoAnio" name="anio" type="number" min="1450" max="2100" placeholder="Ej.: 2019">
                         <small class="pista" data-pista="anio"></small>
+                    </div>
+                    <div class="campo doble">
+                        <label for="campoPortada">Imagen de portada (opcional)</label>
+                        <input id="campoPortada" name="portada_url" type="text" maxlength="2000" placeholder="URL o imagen codificada">
+                        <small class="pista" data-pista="portada_url">Hasta 2000 caracteres.</small>
                     </div>
                     <div class="campo" id="grupoCantidad">
                         <label for="campoCantidad">Ejemplares que ingresan *</label>
@@ -399,7 +440,7 @@
     <script type="module" src="js/libros.js"></script>
 
     <script>
-        window.lucide?.createIcons();
+        document.addEventListener("DOMContentLoaded", () => window.lucide?.createIcons());
     </script>
 
 </body>

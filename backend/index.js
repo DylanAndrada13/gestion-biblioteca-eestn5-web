@@ -17,6 +17,8 @@ import prestamosRoutes from "./src/routes/prestamos.routes.js";
 import misPedidosRoutes from "./src/routes/mis-pedidos.routes.js";
 import dashboardRoutes from "./src/routes/dashboard.routes.js";
 import solicitudesRoutes from "./src/routes/solicitudes.routes.js";
+import pedidosRoutes from "./src/routes/pedidos.routes.js";               // panel: pedidos y préstamos
+import notificacionesRoutes from "./src/routes/notificaciones.routes.js";   // panel: campanita
 
 // 2. Aplicación y middlewares globales
 const app = express();
@@ -34,6 +36,8 @@ app.use("/api/prestamos", prestamosRoutes);
 app.use("/api/mis-pedidos", misPedidosRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/solicitudes", solicitudesRoutes);
+app.use("/api/pedidos", pedidosRoutes);
+app.use("/api/notificaciones", notificacionesRoutes);
 
 // 4. Ruta de la API que no existe → 404
 app.use("/api", (req, res) => res.status(404).json({ error: "Ruta no encontrada" }));

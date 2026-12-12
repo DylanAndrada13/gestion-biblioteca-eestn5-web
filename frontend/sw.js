@@ -8,7 +8,7 @@
    para que los celulares descarguen los archivos nuevos.
    ========================================================================== */
 
-const CACHE_NAME = "biblioteca-app-v9";   // App Shell (HTML, CSS, JS, íconos)
+const CACHE_NAME = "biblioteca-app-v10";   // App Shell (HTML, CSS, JS, íconos)
 const CACHE_API = "biblioteca-api-v1";    // últimas respuestas GET de la API
 
 // App Shell: lo mínimo para dibujar la app sin internet.
@@ -16,57 +16,37 @@ const CACHE_API = "biblioteca-api-v1";    // últimas respuestas GET de la API
 const RECURSOS_APP_SHELL = [
     "./",
     "index.html",
-    "panel.html",
-    "pedidos.html",
-    "prestamos.html",
-    "libros.html",
+    "registro.html",
     "inicio-usuario.html",
     "catalogo.html",
-    "configuracion.html",
-    "usuarios.html",
-    "registro.html",
     "libro.html",
+    "configuracion.html",
     "manifest.json",
     "favicon.ico",
+    "assets/icons/icon-192x192.png",
+    "assets/icons/icon-512x512.png",
     "assets/icons/apple-touch-icon.png",
     "assets/marca/logo.png",
     "assets/marca/logo-256.png",
     "css/app.css",
-    "assets/icons/icon-192x192.png",
-    "assets/icons/icon-512x512.png",
-    "css/estilo-general.css",
-    "css/componentes.css",
-    "css/index.css",
-    "css/pedidos.css",
-    "css/libros.css",
-    "css/usuarios.css",
     "js/config.js",
     "js/api.js",
-    "js/qr.js",
     "js/storage.js",
     "js/tema.js",
     "js/ui.js",
     "js/sesion.js",
     "js/pwa.js",
+    "js/qr.js",
     "js/login.js",
-    "js/inicio.js",
-    "js/pedidos.js",
+    "js/registro.js",
     "js/inicio-usuario.js",
     "js/inicio-usuario-ui.js",
     "js/cuenta-usuario.js",
     "js/catalogo.js",
     "js/libro.js",
-    "js/libros.js",
     "js/libros-ui.js",
-    "js/libros-dialogos.js",
-    "js/configuracion.js",
-    "js/usuarios.js",
-    "js/usuarios-ui.js",
-    "js/usuarios-dialogos.js",
-    "js/usuarios-estado.js",
-    "js/menu-acciones.js",
-    "js/registro.js",
-    "js/solicitudes.js"
+    "js/configuracion.js"
+    // El panel del administrador (admin/) no se guarda: se usa en la PC, con internet
 ];
 
 

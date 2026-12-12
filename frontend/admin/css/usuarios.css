@@ -446,6 +446,22 @@
     padding: 10px 12px;
 }
 
+/* Contraseña + botón "Generar" en la misma línea */
+.campo-con-boton {
+    display: flex;
+    gap: 8px;
+}
+
+.campo-con-boton input {
+    flex: 1;
+    min-width: 0;
+}
+
+.boton-generar-clave {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
 .campo-formulario-usuario textarea {
     min-height: 82px;
     resize: vertical;
@@ -539,82 +555,14 @@
     background: var(--superficie-sutil);
 }
 
-.chips-filtro {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 9px;
-}
-
-.chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 35px;
-    padding: 7px 12px;
-    border: 1px solid var(--borde-tarjeta);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--texto-secundario);
-    font: inherit;
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background .2s ease, color .2s ease, border-color .2s ease;
-}
-
-.chip span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 5px;
-    border-radius: 6px;
-    background: var(--superficie-activa);
-    color: var(--texto-secundario);
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.chip:hover {
-    color: var(--texto-principal);
-    background: var(--fondo-tarjeta-hover);
-    border-color: var(--azul-400);
-}
-
-.chip.activo {
-    color: var(--texto-fuerte);
-    background: var(--azul-suave);
-    border-color: var(--azul-400);
-}
-
-.chip.activo span {
-    color: var(--blanco);
-    background: var(--azul-700);
-}
+/* Los chips (.chip) están en componentes.css */
 
 /* --- CAMPO DE CONTRASEÑA Y BOTÓN PARA MOSTRARLA --- */
 
 
 /* --- AYUDAS Y ERRORES DE VALIDACIÓN --- */
 
-.pista {
-    display: block;
-    color: var(--texto-mutado);
-    font-size: 11px;
-    line-height: 1.45;
-}
-
-.pista.error {
-    color: var(--rojo-500);
-}
-
-.pista.exito {
-    color: var(--verde-600);
-}
+/* .pista está en componentes.css */
 
 .campo-formulario-usuario input:disabled,
 .campo-formulario-usuario select:disabled,
@@ -960,6 +908,13 @@
 
 }
 
+.historial-vacio {
+    margin: 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--texto-mutado);
+}
+
 
 /* --- Solicitudes de registro --- */
 .panel-solicitudes {
@@ -973,26 +928,4 @@
 .acciones-solicitud {
     display: flex;
     gap: 8px;
-}
-
-
-/* --- Identidad: mismas formas que el resto de la app --- */
-.tarjeta,
-.tarjeta-metrica,
-.tarjeta-acciones-rapidas,
-.panel-usuarios,
-.resumen-usuario {
-    border-radius: var(--radio-panel);
-}
-
-.tarjeta-metrica strong,
-.resumen-usuario-texto strong {
-    font-family: var(--fuente-titulo);
-    font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 600px) {
-    .rejilla-acciones-mini {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }

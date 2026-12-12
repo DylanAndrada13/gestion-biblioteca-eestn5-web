@@ -1,5 +1,9 @@
 {
   "framework": null,
+  "redirects": [
+    { "source": "/admin", "destination": "/admin/index.html", "permanent": false },
+    { "source": "/admin/", "destination": "/admin/index.html", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/", "destination": "/frontend/index.html" },

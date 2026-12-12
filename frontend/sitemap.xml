@@ -37,31 +37,55 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://biblioteca-kennedy.vercel.app/panel.html</loc>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/login.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://biblioteca-kennedy.vercel.app/libros.html</loc>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/index.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://biblioteca-kennedy.vercel.app/pedidos.html</loc>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/usuarios.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://biblioteca-kennedy.vercel.app/prestamos.html</loc>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/libros.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://biblioteca-kennedy.vercel.app/usuarios.html</loc>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/pedidos.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/prestamos.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/historial.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/crear-pedido.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://biblioteca-kennedy.vercel.app/admin/configuracion.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>

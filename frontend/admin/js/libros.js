@@ -16,9 +16,7 @@ const formularioFiltros = document.querySelector("#formularioFiltros");
 const cuerpoLibros = document.querySelector("#cuerpoLibros");
 
 // 🧠 2. Estado: los libros que se ven en la tabla
-const POR_TANDA = 20;
 let libros = [];
-let cantidadVisible = POR_TANDA;
 
 // Qué hace cada botón de una fila (data-accion)
 const ACCIONES = { editar: abrirFormularioLibro, stock: abrirStock, baja: abrirBaja };
@@ -35,21 +33,15 @@ async function cargarResumen() {
     }
 }
 
-function mostrarFilas() {
-    cuerpoLibros.innerHTML = libros.length
-        ? libros.slice(0, cantidadVisible).map(crearFilaLibroHTML).join("")
-        : crearFilaMensajeHTML("No hay libros que coincidan con la búsqueda.", 7);
-    document.querySelector("#botonMas").hidden = libros.length <= cantidadVisible;
-    window.lucide?.createIcons();
-}
-
 async function cargarLibros() {
     cuerpoLibros.innerHTML = crearFilaMensajeHTML("Cargando catálogo...", 7);
 
     try {
         const { payload } = await listarLibros(Object.fromEntries(new FormData(formularioFiltros)));
         libros = payload;
-        mostrarFilas();
+        cuerpoLibros.innerHTML = libros.length
+            ? libros.map(crearFilaLibroHTML).join("")
+            : crearFilaMensajeHTML("No hay libros que coincidan con la búsqueda.", 7);
         document.querySelector("#totalLibros").textContent = libros.length;
     } catch (error) {
         cuerpoLibros.innerHTML = crearFilaMensajeHTML(error.status ? error.message : "No hay conexión con el servidor.", 7);
@@ -69,9 +61,8 @@ const recargar = () => Promise.all([cargarResumen(), cargarLibros()]);
 
 
 // 🖱️ 4. Eventos
-formularioFiltros.addEventListener("submit", (evento) => { evento.preventDefault(); cantidadVisible = POR_TANDA; cargarLibros(); });
-formularioFiltros.addEventListener("reset", () => { cantidadVisible = POR_TANDA; setTimeout(cargarLibros); });
-document.querySelector("#botonMas").addEventListener("click", () => { cantidadVisible += POR_TANDA; mostrarFilas(); });   // después de que se vacíen los campos
+formularioFiltros.addEventListener("submit", (evento) => { evento.preventDefault(); cargarLibros(); });
+formularioFiltros.addEventListener("reset", () => setTimeout(cargarLibros));   // después de que se vacíen los campos
 document.querySelector("#botonNuevoLibro").addEventListener("click", () => abrirFormularioLibro());
 document.addEventListener("libros-actualizados", recargar);
 

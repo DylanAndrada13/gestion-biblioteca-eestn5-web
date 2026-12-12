@@ -33,8 +33,12 @@ el backend responde `403`).
 │   ├── libro.html                ficha de un libro: descripción, género, ejemplares y reserva
 │   ├── robots.txt / sitemap.xml  SEO: todas las páginas indexables (la API no)
 │   ├── assets/marca/             logo de BiblioKennedy (logo.png, logo-256.png, og-imagen.png)
-│   ├── css/                      app.css (diseño de la app: pestañas abajo, listas agrupadas, tapas);
-│   │                             estilo-general.css, componentes.css y demás: panel del administrador
+│   ├── panel.html                redirige al panel nuevo (admin/index.html)
+│   ├── css/                      app.css (diseño de la app: pestañas abajo, listas agrupadas, tapas)
+├── admin/                    PANEL DEL ADMINISTRADOR (traído de gestion-biblioteca-eestn5-web):
+│   │                             index (inicio + campanita), usuarios (+ solicitudes de registro),
+│   │                             libros, prestamos, pedidos, historial, crear-pedido, configuracion, login
+│   │                             con sus propias carpetas css/ y js/ (API en /api)
 │   └── js/                       ES Modules (import / export), cada archivo ~100 líneas o menos
 │       ├── config.js             URL del backend
 │       ├── api.js                fetch al backend (async/await, response.ok, AbortSignal)

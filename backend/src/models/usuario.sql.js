@@ -5,7 +5,7 @@
    ========================================================================== */
 
 // Atraso = préstamo vencido, o prestado con la fecha de devolución ya pasada
-const ATRASO = `EXISTS (SELECT 1 FROM pedidos p WHERE p.usuario_id = u.id
+export const ATRASO = `EXISTS (SELECT 1 FROM pedidos p WHERE p.usuario_id = u.id
     AND (p.estado = 'vencido' OR (p.estado = 'prestado' AND p.fecha_devolucion_estimada < CURRENT_DATE)))`;
 
 // Sanción en vigor = activa y sin fecha de fin (o que todavía no llegó)
@@ -13,7 +13,7 @@ const SANCION = `EXISTS (SELECT 1 FROM sanciones s WHERE s.usuario_id = u.id
     AND s.activa = TRUE AND (s.fecha_fin IS NULL OR s.fecha_fin >= CURRENT_DATE))`;
 
 // Condición de la cuenta: baja / suspendido / atraso / habilitado
-const CONDICION = `CASE WHEN u.estado = 'baja' THEN 'baja'
+export const CONDICION = `CASE WHEN u.estado = 'baja' THEN 'baja'
     WHEN u.estado = 'suspendido' OR ${SANCION} THEN 'suspendido'
     WHEN ${ATRASO} THEN 'atraso' ELSE 'habilitado' END`;
 

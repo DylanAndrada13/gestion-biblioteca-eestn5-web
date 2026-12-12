@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="es" class="verificando-sesion">
+<html lang="es" class="verificando-sesion" data-acceso="admin">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Gestión de alumnos y docentes de BiblioKennedy.">
+    <meta name="description" content="Gestión de alumnos, docentes y solicitudes de registro de BiblioKennedy.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://biblioteca-kennedy.vercel.app/usuarios.html">
-    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="canonical" href="https://biblioteca-kennedy.vercel.app/admin/usuarios.html">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 
     <title>Gestión de Usuarios · BiblioKennedy</title>
 
     <!-- Tema claro / oscuro (va primero para que no parpadee) -->
     <script src="js/tema.js"></script>
 
-    <!-- Estilos generales -->
+    <!-- Estilos generales y componentes compartidos -->
     <link rel="stylesheet" href="css/estilo-general.css">
+    <link rel="stylesheet" href="css/componentes.css">
 
     <!-- Estilos exclusivos de la gestión de usuarios -->
     <link rel="stylesheet" href="css/usuarios.css">
@@ -24,12 +26,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
 
     <!-- Iconos Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 
 <body>
@@ -39,10 +41,10 @@
         <!-- BARRA LATERAL -->
         <aside class="sidebar">
 
-            <a href="panel.html" class="sidebar-logo" aria-label="Ir al inicio">
+            <a href="index.html" class="sidebar-logo" aria-label="Ir al inicio">
 
                 <div class="sidebar-logo-icono sidebar-logo-imagen">
-                    <img src="assets/marca/logo-256.png" alt="" width="38" height="38">
+                    <img src="../assets/marca/logo-256.png" alt="" width="38" height="38">
                 </div>
 
                 <div class="sidebar-logo-texto">
@@ -54,7 +56,7 @@
 
             <nav class="sidebar-nav" aria-label="Menú principal">
 
-                <a href="panel.html" class="nav-item" title="Inicio">
+                <a href="index.html" class="nav-item" title="Inicio">
                     <i data-lucide="house"></i>
                     <span>Inicio</span>
                 </a>
@@ -64,24 +66,18 @@
                     <span>Usuarios</span>
                 </a>
 
-                <a href="pedidos.html" class="nav-item" title="Pedidos (mesa de entrada)">
+                <a href="prestamos.html" class="nav-item" title="Préstamos">
                     <i data-lucide="book-open-check"></i>
-                    <span>Pedidos</span>
+                    <span>Préstamos</span>
                 </a>
 
                 <a href="libros.html" class="nav-item" title="Libros">
                     <i data-lucide="book"></i>
                     <span>Libros</span>
                 </a>
-
-                <a href="reportes.html" class="nav-item" title="Reportes">
-                    <i data-lucide="chart-no-axes-column"></i>
-                    <span>Reportes</span>
-                </a>
-
-                <a href="configuracion.html" class="nav-item" title="Ajustes">
+                <a href="configuracion.html" class="nav-item" title="Configuración">
                     <i data-lucide="settings"></i>
-                    <span>Ajustes</span>
+                    <span>Configuración</span>
                 </a>
 
             </nav>
@@ -112,6 +108,51 @@
 
                     </div>
 
+                    <!-- CAMPANITA DE ACTIVIDAD (js/notificaciones.js) -->
+                    <div class="menu-notificaciones" data-menu-notificaciones hidden>
+
+                        <button
+                            type="button"
+                            class="boton-notificaciones"
+                            data-abrir-notificaciones
+                            aria-haspopup="dialog"
+                            aria-expanded="false"
+                            aria-controls="panelNotificaciones"
+                            aria-label="Ver actividad reciente"
+                        >
+                            <i data-lucide="bell"></i>
+                            <span class="contador-notificaciones" data-contador-notificaciones hidden>0</span>
+                        </button>
+
+                        <div
+                            class="panel-notificaciones"
+                            id="panelNotificaciones"
+                            role="dialog"
+                            aria-label="Actividad reciente"
+                            hidden
+                        >
+                            <div class="panel-notificaciones-cabecera">
+                                <div>
+                                    <strong>Actividad reciente</strong>
+                                    <span data-notificaciones-resumen>Sin movimientos</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="boton-actualizar-notificaciones"
+                                    data-actualizar-notificaciones
+                                    aria-label="Actualizar actividad"
+                                    title="Actualizar actividad"
+                                >
+                                    <i data-lucide="refresh-cw"></i>
+                                </button>
+                            </div>
+
+                            <ul class="lista-notificaciones" data-lista-notificaciones>
+                                <li class="notificacion-vacia">Cargando actividad...</li>
+                            </ul>
+                        </div>
+
+                    </div>
                     <!-- MENÚ DEL PERFIL (js/menu-perfil.js) -->
                     <div class="menu-perfil" data-menu-perfil>
 
@@ -222,6 +263,7 @@
                     </article>
                 </section>
 
+                <!-- LISTADO -->
                 <!-- SOLICITUDES DE REGISTRO (js/solicitudes.js): solo se ve si hay pendientes -->
                 <section class="panel-usuarios panel-solicitudes" id="panelSolicitudes" aria-labelledby="tituloSolicitudes" hidden>
                     <div class="panel-usuarios-cabecera">
@@ -248,7 +290,6 @@
                     </div>
                 </section>
 
-                <!-- LISTADO -->
                 <section class="panel-usuarios" aria-labelledby="tituloListado">
 
                     <div class="panel-usuarios-cabecera">
@@ -365,7 +406,7 @@
                     </div>
 
                     <div class="campo-formulario-usuario completo">
-                        <label for="campoCurso">Curso (solo alumnos)</label>
+                        <label for="campoCurso">Curso * (solo alumnos)</label>
                         <input id="campoCurso" name="curso" type="text" maxlength="30" list="listaCursos" placeholder="Ej.: 7mo 5ta">
                         <small class="pista" data-pista="curso"></small>
                     </div>
@@ -384,13 +425,20 @@
 
                     <div class="campo-formulario-usuario">
                         <label for="campoClave" id="etiquetaClave">Contraseña inicial *</label>
-                        <input id="campoClave" name="clave" type="password" maxlength="72" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+                        <!-- La clave generada se puede editar a mano o volver a generar (js/usuarios-formulario.js) -->
+                        <div class="campo-con-boton">
+                            <input id="campoClave" name="clave" type="password" maxlength="72" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+                            <button type="button" class="boton-secundario boton-generar-clave" id="botonGenerarClave" title="Generar con los datos cargados">
+                                <i data-lucide="wand-sparkles"></i>
+                                Generar
+                            </button>
+                        </div>
                         <small class="pista" data-pista="clave"></small>
                     </div>
 
                     <div class="campo-formulario-usuario completo">
-                        <label for="campoDireccion">Dirección *</label>
-                        <input id="campoDireccion" name="direccion" type="text" maxlength="150" placeholder="Calle y número">
+                        <label for="campoDireccion">Domicilio *</label>
+                        <input id="campoDireccion" name="direccion" type="text" maxlength="150" placeholder="Calle, número y localidad">
                         <small class="pista" data-pista="direccion"></small>
                     </div>
 
@@ -472,7 +520,7 @@
     <script type="module" src="js/solicitudes.js"></script>
 
     <script>
-        window.lucide?.createIcons();
+        document.addEventListener("DOMContentLoaded", () => window.lucide?.createIcons());
     </script>
 
 </body>

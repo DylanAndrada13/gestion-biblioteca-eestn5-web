@@ -18,7 +18,7 @@ const formularioBaja = $("#formularioBaja");
 // 🧠 Estado: el libro con el que se está trabajando (null = alta)
 let libroActual = null;
 
-const CAMPOS = ["titulo", "autores", "editorial", "isbn", "categoria_id", "anio"];
+const CAMPOS = ["titulo", "autores", "editorial", "isbn", "categoria_id", "anio", "portada_url"];
 const leer = (formulario) => Object.fromEntries(new FormData(formulario));
 const avisarCambios = () => document.dispatchEvent(new Event("libros-actualizados"));
 

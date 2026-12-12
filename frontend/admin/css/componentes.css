@@ -1,7 +1,8 @@
 /* =========================================================
    COMPONENTES COMPARTIDOS
-   Piezas que usan el catálogo y la configuración: título de
-   página, paneles, filtros del buscador y etiquetas de estado.
+   Piezas que usan varias páginas del panel: título de página,
+   tarjetas de resumen, paneles, campos, tablas, etiquetas de
+   estado, chips de filtro y ventanas (dialog).
    Usa las variables de estilo-general.css (tema claro / oscuro).
 ========================================================= */
 
@@ -36,7 +37,63 @@
 }
 
 
-/* --- 2. Paneles --- */
+/* --- 2. Tarjetas de resumen (números rápidos) --- */
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.resumen-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 19px;
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--borde-tarjeta);
+    border-radius: 12px;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.resumen-icono {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--azul-500);
+    background: var(--azul-suave);
+}
+
+.resumen-icono.verde { color: var(--verde-600); background: var(--verde-fondo); }
+.resumen-icono.bordo { color: var(--bordo-texto); background: var(--bordo-fondo); }
+.resumen-icono.rojo  { color: var(--rojo-500); background: var(--rojo-fondo); }
+
+.resumen-icono svg {
+    width: 21px;
+    height: 21px;
+}
+
+.resumen-item span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.resumen-item strong {
+    display: block;
+    color: var(--texto-principal);
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* --- 3. Paneles --- */
 
 .panel {
     min-width: 0;
@@ -116,8 +173,37 @@
 }
 
 
-/* --- 3. Filtros del buscador --- */
+/* --- 4. Campos de formulario y filtros --- */
 
+.formulario {
+    padding: 24px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo.doble    { grid-column: span 2; }
+.campo.completo { grid-column: 1 / -1; }
+
+.campo label {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea,
 .filtro {
     width: 100%;
     min-width: 0;
@@ -133,14 +219,51 @@
     transition: border-color .2s ease, box-shadow .2s ease;
 }
 
+.campo textarea {
+    height: auto;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder,
 .filtro::placeholder {
     color: var(--texto-mutado);
 }
 
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
 .filtro:focus {
     border-color: var(--azul-400);
     box-shadow: 0 0 0 3px var(--azul-suave);
 }
+
+.campo input:read-only {
+    color: var(--texto-secundario);
+    background: var(--fondo-hundido);
+}
+
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 19px;
+    border-top: 1px solid var(--borde-tarjeta);
+}
+
+/* Ayudas y errores debajo de cada campo (los marca js/ui.js → marcarCampos) */
+.pista {
+    display: block;
+    color: var(--texto-mutado);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.pista.error { color: var(--rojo-500); }
+.pista.exito { color: var(--verde-600); }
 
 /* Barra de búsqueda: el primer campo se estira */
 .barra-filtros {
@@ -172,174 +295,6 @@
     accent-color: var(--azul-700);
 }
 
-
-/* --- 4. Etiquetas de estado (texto + color: nunca solo color) --- */
-
-.etiqueta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.etiqueta::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-}
-
-.etiqueta.verde  { color: var(--verde-600); background: var(--verde-fondo); }
-.etiqueta.azul   { color: var(--azul-500); background: var(--azul-suave); }
-.etiqueta.rojo   { color: var(--rojo-500); background: var(--rojo-fondo); }
-.etiqueta.ambar  { color: #f59e0b; background: rgba(245, 158, 11, .12); }
-.etiqueta.gris   { color: var(--texto-secundario); background: var(--superficie-activa); }
-
-.modo-claro .etiqueta.ambar { color: #b45309; background: #fef3c7; }
-
-
-/* --- 5. Responsive --- */
-
-@media (max-width: 760px) {
-    .panel-cabecera,
-    .barra-filtros {
-        padding: 16px 18px;
-    }
-
-    .barra-filtros > button { flex: 1 1 auto; }
-}
-
-@media (max-width: 480px) {
-    .barra-filtros > .filtro { flex-basis: 100%; }
-}
-
-
-/* =========================================================
-   Resumen, formularios, tablas y ventanas del panel
-========================================================= */
-
-/* --- 2. Tarjetas de resumen (números rápidos) --- */
-
-.resumen {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.resumen-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    min-width: 0;
-    padding: 19px;
-    background: var(--fondo-tarjeta);
-    border: 1px solid var(--borde-tarjeta);
-    border-radius: 12px;
-    box-shadow: var(--sombra-tarjeta);
-}
-
-.resumen-icono {
-    display: grid;
-    place-items: center;
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    color: var(--azul-500);
-    background: var(--azul-suave);
-}
-
-.resumen-icono.verde { color: var(--verde-600); background: var(--verde-fondo); }
-.resumen-icono.bordo { color: var(--bordo-texto); background: var(--bordo-fondo); }
-.resumen-icono.rojo  { color: var(--rojo-500); background: var(--rojo-fondo); }
-
-.resumen-icono svg {
-    width: 21px;
-    height: 21px;
-}
-
-.resumen-item span {
-    display: block;
-    margin-bottom: 5px;
-    color: var(--texto-secundario);
-    font-size: 12px;
-}
-
-.resumen-item strong {
-    display: block;
-    color: var(--texto-principal);
-    font-size: 24px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-.formulario {
-    padding: 24px;
-}
-
-.campos {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 17px;
-}
-
-.campo {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 0;
-}
-
-.campo.doble    { grid-column: span 2; }
-.campo.completo { grid-column: 1 / -1; }
-
-.campo label {
-    color: var(--texto-secundario);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.campo textarea {
-    height: auto;
-    padding: 10px 12px;
-    resize: vertical;
-}
-
-.campo input::placeholder,
-.campo textarea::placeholder {
-    color: var(--texto-mutado);
-}
-
-.campo input:read-only {
-    color: var(--texto-secundario);
-    background: var(--fondo-hundido);
-}
-
-.acciones-formulario {
-    display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
-    padding-top: 19px;
-    border-top: 1px solid var(--borde-tarjeta);
-}
-
-/* Ayudas y errores debajo de cada campo (los marca js/ui.js → marcarCampos) */
-.pista {
-    display: block;
-    color: var(--texto-mutado);
-    font-size: 11px;
-    line-height: 1.45;
-}
-
-.pista.error { color: var(--rojo-500); }
-.pista.exito { color: var(--verde-600); }
 
 /* --- 5. Chips de filtro rápido --- */
 
@@ -399,6 +354,7 @@
     color: var(--blanco);
     background: var(--azul-700);
 }
+
 
 /* --- 6. Tablas --- */
 
@@ -484,6 +440,37 @@
     color: var(--rojo-500);
 }
 
+
+/* --- 7. Etiquetas de estado (texto + color: nunca solo color) --- */
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.etiqueta::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.etiqueta.verde  { color: var(--verde-600); background: var(--verde-fondo); }
+.etiqueta.azul   { color: var(--azul-500); background: var(--azul-suave); }
+.etiqueta.rojo   { color: var(--rojo-500); background: var(--rojo-fondo); }
+.etiqueta.ambar  { color: #f59e0b; background: rgba(245, 158, 11, .12); }
+.etiqueta.gris   { color: var(--texto-secundario); background: var(--superficie-activa); }
+
+.modo-claro .etiqueta.ambar { color: #b45309; background: #fef3c7; }
+
+
 /* --- 8. Ventanas (dialog) --- */
 
 .dialogo {
@@ -542,88 +529,31 @@
     grid-column: 1 / -1;
 }
 
+
+/* --- 9. Responsive --- */
+
 @media (max-width: 1100px) {
-    .campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .resumen,
+    .campos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 760px) {
+    .resumen,
     .campos,
-    .dialogo .campos { grid-template-columns: 1fr; }
-    .campo.doble,
-    .dialogo .campo.doble { grid-column: auto; }
-}
+    .dialogo .campos {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
 
-@media (max-width: 600px) {
-    .resumen { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .resumen-item { flex-direction: column; align-items: flex-start; gap: 10px; }
-}
+    .campo.doble { grid-column: auto; }
 
+    .panel-cabecera,
+    .formulario,
+    .barra-filtros {
+        padding: 16px 18px;
+    }
 
-.campo input,
-.campo select,
-.campo textarea {
-    width: 100%;
-    min-width: 0;
-    height: 46px;
-    padding: 0 12px;
-    border: 1px solid var(--borde-tarjeta);
-    border-radius: var(--radio-control);
-    background: var(--fondo-campo);
-    color: var(--texto-principal);
-    font: inherit;
-    font-size: 16px;
-}
-
-.campo textarea {
-    height: auto;
-    padding: 10px 12px;
-}
-
-.campo input:focus,
-.campo select:focus,
-.campo textarea:focus {
-    border-color: var(--azul-400);
-    outline: 2px solid var(--azul-suave-borde);
-    outline-offset: 0;
-}
-
-
-/* --- Identidad: paneles con título más grande y campos cómodos --- */
-.panel {
-    border-radius: var(--radio-panel);
-}
-
-.encabezado-pagina h1 {
-    font-size: clamp(28px, 4vw, 40px);
-}
-
-.encabezado-pagina p,
-.panel-cabecera p {
-    font-size: 15px;
-    max-width: 62ch;
-}
-
-.panel-cabecera h2 {
-    font-size: 20px;
-}
-
-.filtro {
-    height: 46px;
-    border-radius: var(--radio-control);
-    font-size: 16px;
-}
-
-.casilla {
-    min-height: 44px;
-    font-size: 15px;
-}
-
-.mostrar-mas {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 24px 24px;
-    color: var(--texto-secundario);
-    font-size: 14px;
+    .barra-filtros > button { flex: 1 1 auto; }
 }
