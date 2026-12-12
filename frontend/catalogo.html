@@ -1,291 +1,188 @@
 <!DOCTYPE html>
-<html lang="es" class="verificando-sesion">
+<html lang="es" class="verificando-sesion" data-tema-defecto="claro">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>Catálogo - Biblioteca Invaluable</title>
+    <title>Catálogo · BiblioKennedy</title>
 
-    <!-- PWA (clase 07): manifiesto, color de la barra de estado y soporte para iOS -->
+    <!-- SEO: descripción, indexación y dirección canónica -->
+    <meta name="description" content="Catálogo de la biblioteca de la E.E.S.T. N° 5: buscá libros por título, autor o género, mirá si hay ejemplares disponibles y reservalos desde el celular.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://biblioteca-kennedy.vercel.app/catalogo.html">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, redes) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BiblioKennedy">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Catálogo · BiblioKennedy">
+    <meta property="og:description" content="Catálogo de la biblioteca de la E.E.S.T. N° 5: buscá libros por título, autor o género, mirá si hay ejemplares disponibles y reservalos desde el celular.">
+    <meta property="og:url" content="https://biblioteca-kennedy.vercel.app/catalogo.html">
+    <meta property="og:image" content="https://biblioteca-kennedy.vercel.app/assets/marca/og-imagen.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- PWA: manifiesto, íconos y barra de estado -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#171e36">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Biblioteca">
-    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="BiblioKennedy">
 
     <!-- Tema claro / oscuro (va primero para que no parpadee) -->
     <script src="js/tema.js"></script>
 
-    <!-- Estilos generales y componentes compartidos -->
-    <link rel="stylesheet" href="css/estilo-general.css">
-    <link rel="stylesheet" href="css/componentes.css">
-
-    <!-- Estilos exclusivos de esta página -->
-    <link rel="stylesheet" href="css/catalogo.css">
-
-    <!-- Fuente Inter -->
+    <!-- Fuente: la del sistema (San Francisco en Apple); Inter en el resto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Sistema de diseño de la app -->
+    <link rel="stylesheet" href="css/app.css">
 
     <!-- Iconos Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
-    <!-- menu-compacto: el menú lateral muestra solo los íconos hasta pasar el mouse -->
-    <div class="layout-dashboard menu-compacto">
 
-        <!-- BARRA LATERAL -->
-        <aside class="sidebar">
+    <!-- BARRA SUPERIOR: marca y menú del perfil (js/sesion.js) -->
+    <header class="barra-superior">
+        <div class="barra-superior-interior">
 
-            <a href="inicio-usuario.html" class="sidebar-logo" aria-label="Ir al inicio">
-
-                <div class="sidebar-logo-icono">
-                    <i data-lucide="book-open"></i>
-                </div>
-
-                <div class="sidebar-logo-texto">
-                    <h2>BIBLIOTECA</h2>
-                    <p>INVALUABLE</p>
-                </div>
-
+            <a href="inicio-usuario.html" class="marca" aria-label="BiblioKennedy, ir al inicio">
+                <img src="assets/marca/logo-256.png" alt="" width="32" height="32">
+                <span>BiblioKennedy</span>
             </a>
 
-            <nav class="sidebar-nav" aria-label="Menú principal">
+            <div class="barra-acciones">
 
-                <a href="inicio-usuario.html" class="nav-item" title="Inicio">
-                    <i data-lucide="house"></i>
-                    <span>Inicio</span>
-                </a>
+                <!-- INSTALAR LA APP (js/pwa.js): oculto hasta que el navegador lo permite -->
+                <button type="button" id="btn-instalar-app" class="boton boton-tonal boton-instalar" hidden>
+                    <i data-lucide="download"></i>
+                    <span>Instalar</span>
+                </button>
 
-                <a href="catalogo.html" class="nav-item activo" aria-current="page" title="Catálogo">
-                    <i data-lucide="book"></i>
-                    <span>Catálogo</span>
-                </a>
-
-                <a href="configuracion.html" class="nav-item" title="Ajustes">
-                    <i data-lucide="settings"></i>
-                    <span>Ajustes</span>
-                </a>
-
-            </nav>
-
-        </aside>
-
-        <!-- CONTENIDO PRINCIPAL -->
-        <div class="contenido-principal">
-
-            <!-- ENCABEZADO SUPERIOR -->
-            <header class="encabezado-superior">
-
-                <p class="titulo-encabezado">Mi biblioteca</p>
-
-                <div class="encabezado-derecha">
-
-                    <!-- INSTALAR LA APP (PWA · js/pwa.js): oculto hasta que el navegador lo permite -->
-                    <button type="button" id="btn-instalar-app" class="boton-principal boton-instalar" hidden>
-                        <i data-lucide="download"></i>
-                        <span>Instalar app</span>
+                <div class="menu-perfil" data-menu-perfil>
+                    <button type="button" class="avatar-boton" data-abrir-menu-perfil aria-haspopup="menu" aria-expanded="false" aria-controls="menuPerfil" aria-label="Menú del perfil">
+                        <span class="avatar" data-iniciales-usuario aria-hidden="true"></span>
                     </button>
 
-                    <div class="info-fecha-hora">
-
-                        <div class="item-fecha-hora">
-                            <i data-lucide="calendar"></i>
-                            <span data-fecha-hoy></span>
+                    <div class="menu-perfil-lista" id="menuPerfil" role="menu" aria-label="Opciones del perfil" hidden>
+                        <div class="menu-perfil-cabecera">
+                            <strong data-nombre-usuario>Usuario</strong>
+                            <span data-rol-usuario>Alumno</span>
                         </div>
 
-                        <div class="item-fecha-hora">
-                            <i data-lucide="clock"></i>
-                            <span id="reloj-actual">--:--</span>
-                        </div>
+                        <a href="configuracion.html" class="menu-perfil-opcion" role="menuitem">
+                            <i data-lucide="user-round-cog"></i>
+                            <span>Mi cuenta</span>
+                        </a>
 
-                    </div>
-
-                    <!-- MENÚ DEL PERFIL (js/sesion.js) -->
-                    <div class="menu-perfil" data-menu-perfil>
-
-                        <button
-                            type="button"
-                            class="usuario-perfil"
-                            data-abrir-menu-perfil
-                            aria-haspopup="menu"
-                            aria-expanded="false"
-                            aria-controls="menuPerfil"
-                        >
-                            <span class="avatar-usuario">
-                                <i data-lucide="user-round"></i>
-                            </span>
-
-                            <span class="nombre-perfil" data-nombre-usuario>Usuario</span>
-
-                            <i data-lucide="chevron-down" class="flecha-perfil"></i>
+                        <button type="button" class="menu-perfil-opcion" role="menuitemcheckbox" aria-checked="false" data-cambiar-tema="oscuro">
+                            <i data-lucide="moon"></i>
+                            <span>Modo oscuro</span>
+                            <span class="interruptor" aria-hidden="true"></span>
                         </button>
 
-                        <div class="menu-perfil-lista" id="menuPerfil" role="menu" aria-label="Opciones del perfil" hidden>
-
-                            <div class="menu-perfil-cabecera">
-                                <strong data-nombre-usuario>Usuario</strong>
-                                <span data-rol-usuario>Alumno</span>
-                            </div>
-
-                            <a href="configuracion.html" class="menu-perfil-opcion" role="menuitem">
-                                <i data-lucide="user-cog"></i>
-                                <span class="texto-opcion">Ajustes del perfil</span>
-                            </a>
-
-                            <!-- Apariencia: el switch cambia entre luna (oscuro) y sol (claro) -->
-                            <button
-                                type="button"
-                                class="menu-perfil-opcion"
-                                role="menuitemcheckbox"
-                                aria-checked="false"
-                                aria-label="Apariencia: modo claro"
-                                data-cambiar-tema
-                            >
-                                <i data-lucide="palette"></i>
-                                <span class="texto-opcion">Apariencia</span>
-                                <span class="switch-tema" aria-hidden="true">
-                                    <i data-lucide="moon" class="switch-tema-fondo fondo-luna"></i>
-                                    <i data-lucide="sun" class="switch-tema-fondo fondo-sol"></i>
-                                    <span class="switch-tema-perilla">
-                                        <i data-lucide="moon" data-icono-tema="oscuro"></i>
-                                        <i data-lucide="sun" data-icono-tema="claro"></i>
-                                    </span>
-                                </span>
-                            </button>
-
-                            <hr class="menu-perfil-separador">
-
-                            <button type="button" class="menu-perfil-opcion peligro" role="menuitem" data-cerrar-sesion>
-                                <i data-lucide="log-out"></i>
-                                <span class="texto-opcion">Cerrar sesión</span>
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </header>
-
-            <main class="contenedor pagina">
-
-                <!-- TÍTULO -->
-                <section class="encabezado-pagina">
-                    <div>
-                        <h1>Catálogo de la biblioteca</h1>
-                        <p>Buscá un libro y fijate si hay ejemplares disponibles para pedirlo en la biblioteca.</p>
-                    </div>
-                </section>
-
-                <!-- BANNER DE ADVERTENCIA POR SANCIÓN O MORA (js/catalogo.js) -->
-                <div id="bannerSancion" class="banner-alerta" hidden>
-                    <i data-lucide="shield-alert"></i>
-                    <div>
-                        <h3 id="bannerTitulo">Cuenta no habilitada para reservas</h3>
-                        <p id="bannerMensaje">Tenés préstamos vencidos o una suspensión activa. Acercate al mostrador de la biblioteca para regularizar tu situación.</p>
+                        <button type="button" class="menu-perfil-opcion peligro" role="menuitem" data-cerrar-sesion>
+                            <i data-lucide="log-out"></i>
+                            <span>Cerrar sesión</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- BUSCADOR: filtra en vivo mientras escribís -->
-                <section class="panel" aria-labelledby="tituloBuscador">
-
-                    <div class="panel-cabecera">
-                        <div class="panel-titulo">
-                            <div class="panel-icono"><i data-lucide="search"></i></div>
-                            <div>
-                                <h2 id="tituloBuscador">Buscar libros <span class="contador-panel" id="totalLibros">0</span></h2>
-                                <p>Filtrá por título, autor o categoría. Se muestran de a 12.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <form id="formularioFiltros" class="barra-filtros" role="search">
-                        <input type="search" name="texto" class="filtro ancho" placeholder="Título o autor..." aria-label="Buscar por título o autor">
-                        <select name="autor" id="filtroAutor" class="filtro" aria-label="Filtrar por autor">
-                            <option value="">Todos los autores</option>
-                        </select>
-                        <select name="categoria" class="filtro" aria-label="Filtrar por categoría" data-categorias>
-                            <option value="0">Todas las categorías</option>
-                        </select>
-                        <label class="casilla"><input type="checkbox" name="disponibles"> Solo disponibles</label>
-                    </form>
-
-                    <div class="grilla-libros" id="grillaLibros" aria-live="polite">
-                        <p class="panel-vacio">Cargando catálogo...</p>
-                    </div>
-
-                    <div class="mostrar-mas">
-                        <span id="textoMostrados" aria-live="polite"></span>
-                        <button type="button" class="boton-secundario" id="botonMas" hidden>Mostrar más libros</button>
-                    </div>
-
-                </section>
-            </main>
+            </div>
         </div>
-    </div>
+    </header>
 
+    <main class="app-contenido">
 
+        <header class="titulo-grande">
+            <h1>Catálogo</h1>
+            <p class="bajada">Buscá un libro, abrilo para conocerlo y reservalo para retirarlo en el mostrador.</p>
+        </header>
 
-    <!-- DIÁLOGO MODAL: CONFIRMAR RESERVA DE LIBRO -->
-    <dialog id="dialogoReserva" class="dialogo-reserva" aria-labelledby="tituloDialogoReserva">
-        <form id="formularioReserva" class="dialogo-reserva-contenido" method="dialog">
-            <div class="dialogo-reserva-cabecera">
-                <div>
-                    <h2 id="tituloDialogoReserva">Reservar libro</h2>
-                    <p id="subtituloDialogoReserva">Confirmá los datos para apartar tu ejemplar.</p>
-                </div>
-                <button type="button" class="boton-icono" id="btnCerrarModalReserva" aria-label="Cerrar ventana">
-                    <i data-lucide="x"></i>
-                </button>
+        <!-- AVISO POR SANCIÓN O MORA (js/catalogo.js) -->
+        <div id="bannerSancion" class="banner-alerta" role="alert" hidden>
+            <i data-lucide="shield-alert"></i>
+            <div>
+                <h3 id="bannerTitulo">Tu cuenta no puede reservar</h3>
+                <p id="bannerMensaje">Tenés préstamos vencidos o una suspensión. Acercate al mostrador para regularizarla.</p>
+            </div>
+        </div>
+
+        <!-- BUSCADOR: filtra en vivo mientras escribís -->
+        <form id="formularioFiltros" role="search" aria-label="Buscar en el catálogo">
+
+            <div class="buscador">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input type="search" name="texto" class="entrada" placeholder="Título o autor" aria-label="Buscar por título o autor" autocomplete="off">
             </div>
 
-            <div class="dialogo-reserva-cuerpo">
-                <input type="hidden" name="libro_id" id="reservaLibroId">
+            <!-- Géneros (radios con forma de chip): los completa js/catalogo.js -->
+            <fieldset class="chips" id="chipsCategorias">
+                <legend class="solo-lectores">Género</legend>
+                <label class="chip"><input type="radio" name="categoria" value="0" checked><span>Todos</span></label>
+            </fieldset>
 
-                <div class="dialogo-campo">
-                    <label for="reservaTitulo">Libro seleccionado</label>
-                    <input type="text" id="reservaTitulo" readonly>
-                </div>
+            <div class="filtros-extra">
+                <select name="autor" id="filtroAutor" class="entrada" aria-label="Filtrar por autor">
+                    <option value="">Todos los autores</option>
+                </select>
 
-                <div class="dialogo-campo">
-                    <label for="reservaFecha">Fecha estimada de devolución</label>
-                    <input type="date" name="fecha_devolucion" id="reservaFecha" required>
-                </div>
-
-                <div class="dialogo-reserva-info">
-                    <i data-lucide="info"></i>
-                    <span>Tu pedido quedará en estado <strong>Pendiente</strong>. Tendrás 48 horas para retirarlo por el mostrador antes de que vuelva al catálogo.</span>
-                </div>
-            </div>
-
-            <div class="dialogo-reserva-acciones">
-                <button type="button" class="boton-secundario" id="btnCancelarReserva">Cancelar</button>
-                <button type="submit" class="boton-principal" id="btnConfirmarReserva">
-                    <i data-lucide="check"></i>
-                    <span>Confirmar reserva</span>
-                </button>
+                <label class="casilla-switch">
+                    <span>Solo disponibles</span>
+                    <input type="checkbox" name="disponibles" class="solo-lectores" id="soloDisponibles">
+                    <span class="interruptor" aria-hidden="true" data-espejo="soloDisponibles"></span>
+                </label>
             </div>
         </form>
-    </dialog>
+
+        <p class="resultado-busqueda" id="textoResultado" aria-live="polite"></p>
+
+        <div class="estante" id="grillaLibros">
+            <div class="libro-tarjeta esqueleto" aria-hidden="true"><div class="tapa"></div><i></i><i></i></div>
+            <div class="libro-tarjeta esqueleto" aria-hidden="true"><div class="tapa"></div><i></i><i></i></div>
+            <div class="libro-tarjeta esqueleto" aria-hidden="true"><div class="tapa"></div><i></i><i></i></div>
+            <div class="libro-tarjeta esqueleto" aria-hidden="true"><div class="tapa"></div><i></i><i></i></div>
+        </div>
+
+        <div class="mostrar-mas">
+            <span id="textoMostrados" aria-live="polite"></span>
+            <button type="button" class="boton boton-gris" id="botonMas" hidden>Mostrar más libros</button>
+        </div>
+
+    </main>
+
+    <!-- MENÚ DE PESTAÑAS (fijo abajo, en todas las pantallas) -->
+    <nav class="tab-bar" aria-label="Menú principal">
+        <a href="inicio-usuario.html" class="tab">
+            <i data-lucide="house" aria-hidden="true"></i>
+            <span>Inicio</span>
+        </a>
+        <a href="catalogo.html" class="tab" aria-current="page">
+            <i data-lucide="library-big" aria-hidden="true"></i>
+            <span>Catálogo</span>
+        </a>
+        <a href="configuracion.html" class="tab">
+            <i data-lucide="circle-user-round" aria-hidden="true"></i>
+            <span>Cuenta</span>
+        </a>
+    </nav>
 
     <!-- AVISO FLOTANTE -->
     <div id="avisoFlotante" class="aviso-flotante" role="status" aria-live="polite" hidden></div>
 
-
-    <!-- Sesión y encabezado + lógica de la página -->
     <script type="module" src="js/sesion.js"></script>
     <script type="module" src="js/catalogo.js"></script>
 
-    <!-- PWA: registro del Service Worker y botón "Instalar app" -->
+    <!-- PWA: Service Worker y botón "Instalar" -->
     <script src="js/pwa.js"></script>
 
     <script>

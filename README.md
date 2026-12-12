@@ -1,4 +1,4 @@
-# 📱 Biblioteca Invaluable · App para alumnos y docentes (Grupo 5) - https://biblioteca-kennedy.vercel.app/
+# 📱 BiblioKennedy · App de la biblioteca para alumnos y docentes (Grupo 5) - https://biblioteca-kennedy.vercel.app/
 
 **Progressive Web App (PWA)** del sistema de biblioteca, hecha con la teoría de la **clase 07**.
 Es solo para **alumnos y docentes**: el administrador usa la plataforma web de escritorio (si intenta entrar acá,
@@ -30,9 +30,11 @@ el backend responde `403`).
 │   ├── manifest.json             PWA: nombre, colores, íconos y display "standalone"
 │   ├── sw.js                     PWA: Service Worker (App Shell en caché + datos offline)
 │   ├── assets/icons/             icon-192x192.png e icon-512x512.png (maskable)
-│   ├── css/                      estilo-general.css (temas, menú lateral, encabezado, botones), componentes.css
-│   │                             (paneles, filtros, etiquetas), login.css, inicio-base.css, inicio-usuario.css,
-│   │                             catalogo.css, configuracion.css
+│   ├── libro.html                ficha de un libro: descripción, género, ejemplares y reserva
+│   ├── robots.txt / sitemap.xml  SEO: todas las páginas indexables (la API no)
+│   ├── assets/marca/             logo de BiblioKennedy (logo.png, logo-256.png, og-imagen.png)
+│   ├── css/                      app.css (diseño de la app: pestañas abajo, listas agrupadas, tapas);
+│   │                             estilo-general.css, componentes.css y demás: panel del administrador
 │   └── js/                       ES Modules (import / export), cada archivo ~100 líneas o menos
 │       ├── config.js             URL del backend
 │       ├── api.js                fetch al backend (async/await, response.ok, AbortSignal)
@@ -46,6 +48,7 @@ el backend responde `403`).
 │       ├── inicio-usuario-ui.js  plantillas: plazos, números de la cuenta, préstamos e historial
 │       ├── cuenta-usuario.js     credencial digital, aviso de la cuenta y sanciones
 │       ├── catalogo.js           catalogo.html: buscador en vivo con filtros combinados
+│       ├── libro.js              libro.html: ficha del libro, datos extra (Google Books / Open Library) y reserva
 │       ├── libros-ui.js          plantilla de la tarjeta de libro y estado del stock
 │       └── configuracion.js      configuracion.html: mis datos y contraseña
 │

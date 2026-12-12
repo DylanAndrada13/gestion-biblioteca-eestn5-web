@@ -1,5 +1,5 @@
 /* ==========================================================================
-   index.js - Servidor Express · Biblioteca Invaluable App & Panel
+   index.js - Servidor Express · BiblioKennedy · App y Panel
    Circuito:  index.js ➔ Router ➔ Controller ➔ Model ➔ MySQL
    ========================================================================== */
 

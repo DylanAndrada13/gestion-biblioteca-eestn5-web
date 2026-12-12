@@ -1,253 +1,110 @@
 <!DOCTYPE html>
-
-<html lang="es">
+<html lang="es" data-tema-defecto="claro">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>Iniciar sesión - Biblioteca Invaluable</title>
+    <title>BiblioKennedy · Biblioteca de la E.E.S.T. N° 5</title>
 
-    <!-- PWA (clase 07): manifiesto, color de la barra de estado y soporte para iOS -->
+    <!-- SEO: descripción, indexación y dirección canónica -->
+    <meta name="description" content="BiblioKennedy es la app de la biblioteca de la E.E.S.T. N° 5 para alumnos y docentes: buscá libros, reservalos y llevá tu credencial digital en el celular.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://biblioteca-kennedy.vercel.app/">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, redes) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BiblioKennedy">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="BiblioKennedy · Biblioteca de la E.E.S.T. N° 5">
+    <meta property="og:description" content="BiblioKennedy es la app de la biblioteca de la E.E.S.T. N° 5 para alumnos y docentes: buscá libros, reservalos y llevá tu credencial digital en el celular.">
+    <meta property="og:url" content="https://biblioteca-kennedy.vercel.app/">
+    <meta property="og:image" content="https://biblioteca-kennedy.vercel.app/assets/marca/og-imagen.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- PWA: manifiesto, íconos y barra de estado -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#171e36">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Biblioteca">
-    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="BiblioKennedy">
 
-    <!-- Tema claro / oscuro (el que eligió el usuario) -->
+    <!-- Tema claro / oscuro (va primero para que no parpadee) -->
     <script src="js/tema.js"></script>
 
-    <!-- Estilos generales -->
-    <link rel="stylesheet" href="css/estilo-general.css">
-
-    <!-- Estilos exclusivos del login -->
-    <link rel="stylesheet" href="css/login.css">
-
-    <!-- Fuente Inter -->
+    <!-- Fuente: la del sistema (San Francisco en Apple); Inter en el resto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Sistema de diseño de la app -->
+    <link rel="stylesheet" href="css/app.css">
 
     <!-- Iconos Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
-
 </head>
 
-<body class="pagina-login">
+<body class="pagina-acceso">
 
-
-<!-- =====================================================
-     ENCABEZADO
-====================================================== -->
-
-
-<header class="encabezado-login">
-
-    <div class="logo-login">
-
-        <div class="icono-logo-login">
-            <i data-lucide="book-open"></i>
-        </div>
-
-        <span class="texto-logo-login">
-            Biblioteca Invaluable
-        </span>
-
-        <span class="separador-login"></span>
-
-        <span class="texto-panel-login">
-            Sistema de Biblioteca
-        </span>
-
-    </div>
-
-    <div class="acciones-encabezado-login">
-
-        <!-- INSTALAR LA APP (PWA · js/pwa.js): oculto hasta que el navegador lo permite -->
-        <button type="button" id="btn-instalar-app" class="boton-principal boton-instalar" hidden>
+    <div class="acceso-arriba">
+        <button type="button" id="btn-instalar-app" class="boton boton-tonal boton-instalar" hidden>
             <i data-lucide="download"></i>
             <span>Instalar app</span>
         </button>
-
-        <!-- Apariencia: luna = oscuro · sol = claro (js/tema.js) -->
-        <div class="control-apariencia">
-            <span class="texto-apariencia">Apariencia</span>
-            <button type="button" class="switch-tema" role="switch" aria-checked="false" aria-label="Modo claro" title="Cambiar entre modo oscuro y claro" data-cambiar-tema>
-                <i data-lucide="moon" class="switch-tema-fondo fondo-luna"></i>
-                <i data-lucide="sun" class="switch-tema-fondo fondo-sol"></i>
-                <span class="switch-tema-perilla">
-                    <i data-lucide="moon" data-icono-tema="oscuro"></i>
-                    <i data-lucide="sun" data-icono-tema="claro"></i>
-                </span>
-            </button>
-        </div>
-
+        <button type="button" class="boton-icono" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Modo oscuro" data-cambiar-tema="oscuro">
+            <i data-lucide="moon"></i>
+        </button>
     </div>
 
-</header>
+    <main class="acceso">
 
+        <header class="acceso-cabecera">
+            <img src="assets/marca/logo.png" alt="Escudo de BiblioKennedy" width="96" height="96">
+            <h1>BiblioKennedy</h1>
+            <p>La biblioteca de la E.E.S.T. N° 5. Entrá con tu DNI para buscar y reservar libros.</p>
+        </header>
 
+        <form id="formularioLogin" class="formulario-acceso" novalidate>
 
-<!-- =====================================================
-     CONTENIDO PRINCIPAL
-====================================================== -->
-
-<main class="contenedor-login">
-
-    <section class="tarjeta-login">
-
-
-        <!-- =================================================
-             TÍTULO
-        ================================================== -->
-
-        <div class="cabecera-login">
-
-            <div class="icono-login">
-                <i data-lucide="lock-keyhole"></i>
+            <div class="alerta-formulario" id="alertaLogin" role="alert" hidden>
+                <i data-lucide="circle-alert" aria-hidden="true"></i>
+                <span id="textoAlerta"></span>
             </div>
 
-            <h1>
-                Iniciar sesión
-            </h1>
-
-            <p>
-                Ingresá con tu DNI y contraseña. App para alumnos y docentes.
-            </p>
-
-        </div>
-
-
-
-        <!-- =================================================
-             MENSAJE DE ERROR
-        ================================================== -->
-
-        <div class="alerta-login" id="alertaLogin" role="alert" hidden>
-
-            <i data-lucide="circle-alert"></i>
-
-            <span id="textoAlerta"></span>
-
-        </div>
-
-
-
-        <!-- =================================================
-             FORMULARIO
-        ================================================== -->
-
-        <form id="formularioLogin" novalidate>
-
-
-            <!-- DNI -->
-
-            <div class="grupo-entrada">
-
-                <label for="dni">
-                    DNI
-                </label>
-
-                <div class="contenedor-entrada">
-
-                    <i data-lucide="contact"></i>
-
-                    <input
-                        type="text"
-                        id="dni"
-                        name="dni"
-                        placeholder="Ej: 30111222"
-                        autocomplete="username"
-                        inputmode="numeric"
-                        required
-                    >
-
-                </div>
-
+            <div class="campo">
+                <label for="dni">DNI</label>
+                <input type="text" id="dni" name="dni" class="entrada" placeholder="Sin puntos" autocomplete="username" inputmode="numeric" required>
             </div>
 
-
-            <!-- CONTRASEÑA -->
-
-            <div class="grupo-entrada">
-
-                <label for="clave">
-                    Contraseña
-                </label>
-
-                <div class="contenedor-entrada">
-
-                    <i data-lucide="key-round"></i>
-
-                    <input
-                        type="password"
-                        id="clave"
-                        name="clave"
-                        placeholder="Tu contraseña"
-                        autocomplete="current-password"
-                        required
-                    >
-
-                    <!-- Mostrar / ocultar contraseña -->
-                    <button
-                        type="button"
-                        class="boton-ver-clave"
-                        id="botonVerClave"
-                        aria-label="Mostrar contraseña"
-                    >
+            <div class="campo">
+                <label for="clave">Contraseña</label>
+                <div class="entrada-con-boton">
+                    <input type="password" id="clave" name="clave" class="entrada" placeholder="Tu contraseña" autocomplete="current-password" required>
+                    <button type="button" class="boton-icono" id="botonVerClave" aria-label="Mostrar contraseña">
                         <i data-lucide="eye"></i>
                     </button>
-
                 </div>
-
             </div>
 
-
-            <!-- BOTÓN -->
-
-            <button type="submit" class="boton-login" id="botonLogin">
-
-                <i data-lucide="log-in"></i>
-
-                <span>Ingresar</span>
-
-            </button>
-
+            <button type="submit" class="boton boton-principal boton-grande boton-ancho" id="botonLogin">Ingresar</button>
         </form>
 
-        <p class="enlace-cuenta">¿Sos alumno y no tenés cuenta? <a href="registro.html">Solicitá tu registro</a></p>
+        <p class="enlace-acceso">¿Sos alumno y no tenés cuenta? <a href="registro.html">Pedí tu cuenta</a></p>
 
+    </main>
 
-    </section>
+    <p class="pie-acceso">App para alumnos y docentes. La administración usa el panel web.</p>
 
-
-    <p class="pie-login">
-        E.E.S.T. N° 5 · Sistema de Gestión de Biblioteca
-    </p>
-
-</main>
-
-
-
-<!-- =====================================================
-     SCRIPTS
-====================================================== -->
-
-<script>
-    window.lucide?.createIcons();
-</script>
-
-<!-- PWA: registro del Service Worker y botón "Instalar app" -->
-<script src="js/pwa.js"></script>
-
-<!-- Lógica del login (ES Module) -->
-<script type="module" src="js/login.js"></script>
-
+    <script src="js/pwa.js"></script>
+    <script type="module" src="js/login.js"></script>
+    <script>
+        window.lucide?.createIcons();
+    </script>
 
 </body>
 

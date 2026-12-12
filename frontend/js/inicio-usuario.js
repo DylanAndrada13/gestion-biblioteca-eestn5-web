@@ -7,7 +7,7 @@
    ========================================================================== */
 
 import { obtenerMiCuenta } from "./api.js";
-import { escapar, crearFilaMensajeHTML } from "./ui.js";
+import { escapar } from "./ui.js";
 import { crearMetricasHTML, crearDevolucionHTML, crearReservaHTML, crearFilaHistorialHTML } from "./inicio-usuario-ui.js";
 import { mostrarCredencial, mostrarAvisoCuenta, crearSancionHTML } from "./cuenta-usuario.js";
 
@@ -30,6 +30,9 @@ const FILTROS = {
 };
 
 
+// Fila con un mensaje (cargando, vacío o error)
+const crearMensajeHTML = (texto) => `<li class="lista-vacia">${escapar(texto)}</li>`;
+
 // 🎨 3. Funciones de UI (credencial y aviso: cuenta-usuario.js)
 
 // Lista de préstamos (devoluciones, reservas o sanciones) con su contador
@@ -47,7 +50,7 @@ function mostrarHistorial() {
 
     cuerpoHistorial.innerHTML = filtrados.length
         ? filtrados.map(crearFilaHistorialHTML).join("")
-        : crearFilaMensajeHTML(prestamos.length ? "No hay préstamos con ese filtro." : "Todavía no pediste libros.", 5);
+        : crearMensajeHTML(prestamos.length ? "No hay préstamos con ese filtro." : "Todavía no pediste libros. Buscá uno en el catálogo.");
 
     filtrosHistorial.querySelectorAll("[data-filtro]").forEach((boton) => {
         boton.classList.toggle("activo", boton.dataset.filtro === filtroActual);
@@ -72,7 +75,7 @@ async function cargarCuenta() {
         mostrarCredencial(usuario);
         mostrarAvisoCuenta({ usuario, vencidos, proximo, sanciones });
         $("#metricas").innerHTML = crearMetricasHTML({ activos, vencidos, reservas, proximo });
-        mostrarLista("devoluciones", activos, crearDevolucionHTML, "No tenés libros para devolver. ¡Estás al día!");
+        mostrarLista("devoluciones", activos, crearDevolucionHTML, "No tenés libros para devolver. Estás al día.");
         mostrarLista("reservas", reservas, crearReservaHTML);
         mostrarLista("sanciones", sanciones, crearSancionHTML);
         mostrarHistorial();
@@ -81,7 +84,7 @@ async function cargarCuenta() {
         const mensaje = error.status ? error.message : "No hay conexión con el servidor.";
         $("#textoBienvenida").textContent = mensaje;
         $("#listaDevoluciones").innerHTML = `<li class="lista-vacia">${escapar(mensaje)}</li>`;
-        cuerpoHistorial.innerHTML = crearFilaMensajeHTML(mensaje, 5);
+        cuerpoHistorial.innerHTML = crearMensajeHTML(mensaje);
     }
 
     window.lucide?.createIcons();   // íconos de lo que se acaba de dibujar

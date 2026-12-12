@@ -1,25 +1,23 @@
 {
-  "name": "Biblioteca Invaluable - E.E.S.T. N° 5",
-  "short_name": "Biblioteca",
-  "description": "App de la biblioteca para alumnos y docentes: credencial digital, préstamos y catálogo de libros",
+  "id": "./",
+  "name": "BiblioKennedy · Biblioteca E.E.S.T. N° 5",
+  "short_name": "BiblioKennedy",
+  "description": "La app de la biblioteca para alumnos y docentes: catálogo, reservas, préstamos y credencial digital.",
+  "lang": "es-AR",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#11172a",
-  "theme_color": "#171e36",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "categories": ["education", "books"],
   "icons": [
-    {
-      "src": "assets/icons/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "assets/icons/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "assets/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Catálogo", "url": "catalogo.html", "icons": [{ "src": "assets/icons/icon-192x192.png", "sizes": "192x192" }] },
+    { "name": "Mi cuenta", "url": "configuracion.html", "icons": [{ "src": "assets/icons/icon-192x192.png", "sizes": "192x192" }] }
   ]
 }

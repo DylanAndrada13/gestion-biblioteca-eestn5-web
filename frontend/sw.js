@@ -8,7 +8,7 @@
    para que los celulares descarguen los archivos nuevos.
    ========================================================================== */
 
-const CACHE_NAME = "biblioteca-app-v7";   // App Shell (HTML, CSS, JS, íconos)
+const CACHE_NAME = "biblioteca-app-v8";   // App Shell (HTML, CSS, JS, íconos)
 const CACHE_API = "biblioteca-api-v1";    // últimas respuestas GET de la API
 
 // App Shell: lo mínimo para dibujar la app sin internet.
@@ -25,20 +25,20 @@ const RECURSOS_APP_SHELL = [
     "configuracion.html",
     "usuarios.html",
     "registro.html",
+    "libro.html",
     "manifest.json",
+    "favicon.ico",
+    "assets/icons/apple-touch-icon.png",
+    "assets/marca/logo.png",
+    "assets/marca/logo-256.png",
+    "css/app.css",
     "assets/icons/icon-192x192.png",
     "assets/icons/icon-512x512.png",
     "css/estilo-general.css",
     "css/componentes.css",
-    "css/login.css",
     "css/index.css",
-    "css/inicio-base.css",
-    "css/inicio-usuario.css",
-    "css/catalogo.css",
-    "css/configuracion.css",
     "css/pedidos.css",
     "css/libros.css",
-    "css/nav-inferior.css",
     "css/usuarios.css",
     "js/config.js",
     "js/api.js",
@@ -55,6 +55,7 @@ const RECURSOS_APP_SHELL = [
     "js/inicio-usuario-ui.js",
     "js/cuenta-usuario.js",
     "js/catalogo.js",
+    "js/libro.js",
     "js/libros.js",
     "js/libros-ui.js",
     "js/libros-dialogos.js",

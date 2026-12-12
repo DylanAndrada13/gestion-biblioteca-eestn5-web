@@ -1,0 +1,7 @@
+# robots.txt · BiblioKennedy
+# Todas las páginas se pueden indexar. La API no: son datos, no páginas.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://biblioteca-kennedy.vercel.app/sitemap.xml

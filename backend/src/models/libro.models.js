@@ -32,7 +32,8 @@ export const getCatalogoLibros = async ({ texto, categoria, disponibilidad }) =>
 };
 
 export const getLibroPorId = async (id) => {
-    const [rows] = await connection.query(`SELECT ${COLUMNAS} ${DESDE} WHERE v.libro_id = ?`, [id]);
+    // La ficha del libro (libro.html) también muestra la descripción
+    const [rows] = await connection.query(`SELECT ${COLUMNAS}, l.descripcion ${DESDE} WHERE v.libro_id = ?`, [id]);
     return rows[0];
 };
 

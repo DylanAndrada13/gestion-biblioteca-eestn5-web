@@ -1015,3 +1015,20 @@ table th {
     white-space: nowrap;
     text-overflow: ellipsis;
 }
+
+
+/* =========================================================
+   LOGO BIBLIOKENNEDY EN EL MENÚ LATERAL (panel del administrador)
+========================================================= */
+
+.sidebar-logo-icono.sidebar-logo-imagen {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 3px;
+}
+
+.sidebar-logo-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

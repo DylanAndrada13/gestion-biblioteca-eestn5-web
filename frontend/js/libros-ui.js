@@ -6,7 +6,7 @@
 import { escapar } from "./ui.js";
 
 /* --- Estado del libro según su stock → [texto, clase de color] (texto + color, nunca solo color) --- */
-function estadoLibro({ ejemplares_totales, ejemplares_disponibles, stock_reservable }) {
+export function estadoLibro({ ejemplares_totales, ejemplares_disponibles, stock_reservable }) {
     if (ejemplares_totales === 0) return ["Sin ejemplares", "gris"];
     if (stock_reservable > 0) return ["Disponible", "verde"];
     if (ejemplares_disponibles > 0) return ["Reservado", "ambar"];   // está en el estante, pero ya lo separó alguien
@@ -53,32 +53,33 @@ export function crearFilaLibroHTML(libro) {
 
 // Color de la tapa dibujada: siempre el mismo para el mismo libro
 const TONOS = 6;
+export const claseTono = (libro) => `tono-${libro.id % TONOS}`;
 
-/* --- Tarjeta del catálogo para alumnos y docentes (catalogo.html) --- */
+/* --- Tapa del libro: dibujada con título y autor; la foto (si hay) va encima --- */
+export function crearTapaHTML(libro, { carga = "lazy" } = {}) {
+    const portada = libro.portada_url
+        ? `<img src="${escapar(libro.portada_url)}" alt="" loading="${carga}" referrerpolicy="no-referrer" onerror="this.remove()">`
+        : "";
+    return `
+        <div class="tapa ${claseTono(libro)}" aria-hidden="true">
+            <strong>${escapar(libro.titulo)}</strong>
+            <span>${escapar(libro.autores ?? "Sin autor")}</span>
+            ${portada}
+        </div>`;
+}
+
+/* --- Tarjeta del catálogo: toda la tarjeta lleva a la ficha del libro (libro.html?id=) --- */
 export function crearTarjetaLibroHTML(libro) {
     const [texto, clase] = estadoLibro(libro);
-    const hayStock = libro.stock_reservable > 0;
     const autores = escapar(libro.autores ?? "Sin autor");
-    // La foto se dibuja encima de la tapa con el título; si no carga, queda la tapa
-    const portada = libro.portada_url ? `<img src="${escapar(libro.portada_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
 
     return `
-        <article class="tarjeta-libro">
-            <div class="tapa tono-${libro.id % TONOS}" aria-hidden="true">
-                <strong>${escapar(libro.titulo)}</strong>
-                <span>${autores}</span>
-                ${portada}
-            </div>
-            <div class="tarjeta-libro-info">
+        <a class="libro-tarjeta" href="libro.html?id=${libro.id}" aria-label="${escapar(libro.titulo)}, de ${autores}. ${texto}">
+            ${crearTapaHTML(libro)}
+            <div>
                 <h3>${escapar(libro.titulo)}</h3>
                 <p>${autores}</p>
-                <small>${escapar(libro.categoria)}, ${libro.ejemplares_totales} ejemplar(es)</small>
+                <span class="disponibilidad ${clase}">${texto}</span>
             </div>
-            <span class="etiqueta ${clase}">${hayStock ? `${texto} (${libro.stock_reservable})` : texto}</span>
-            ${hayStock ? `
-            <button type="button" class="boton-principal boton-reservar" data-reservar-libro="${libro.id}" data-titulo="${escapar(libro.titulo)}" data-stock="${libro.stock_reservable}">
-                <i data-lucide="bookmark-plus"></i>
-                <span>Reservar</span>
-            </button>` : ""}
-        </article>`;
+        </a>`;
 }

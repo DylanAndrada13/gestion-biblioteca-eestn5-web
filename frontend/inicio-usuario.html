@@ -1,37 +1,49 @@
 <!DOCTYPE html>
-<html lang="es" class="verificando-sesion">
+<html lang="es" class="verificando-sesion" data-tema-defecto="claro">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>Mi biblioteca - Biblioteca Invaluable</title>
+    <title>Inicio · BiblioKennedy</title>
 
-    <!-- PWA (clase 07): manifiesto, color de la barra de estado y soporte para iOS -->
+    <!-- SEO: descripción, indexación y dirección canónica -->
+    <meta name="description" content="Tu cuenta de BiblioKennedy: credencial digital, libros para devolver, reservas e historial de préstamos de la biblioteca de la E.E.S.T. N° 5.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://biblioteca-kennedy.vercel.app/inicio-usuario.html">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, redes) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BiblioKennedy">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Inicio · BiblioKennedy">
+    <meta property="og:description" content="Tu cuenta de BiblioKennedy: credencial digital, libros para devolver, reservas e historial de préstamos de la biblioteca de la E.E.S.T. N° 5.">
+    <meta property="og:url" content="https://biblioteca-kennedy.vercel.app/inicio-usuario.html">
+    <meta property="og:image" content="https://biblioteca-kennedy.vercel.app/assets/marca/og-imagen.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- PWA: manifiesto, íconos y barra de estado -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#171e36">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Biblioteca">
-    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="BiblioKennedy">
 
     <!-- Tema claro / oscuro (va primero para que no parpadee) -->
     <script src="js/tema.js"></script>
 
-    <!-- Estilos generales + base del inicio (tabla, estados y accesos rápidos) -->
-    <link rel="stylesheet" href="css/estilo-general.css">
-    <link rel="stylesheet" href="css/inicio-base.css">
-
-    <!-- Estilos exclusivos del inicio de alumnos y docentes -->
-    <link rel="stylesheet" href="css/inicio-usuario.css">
-
-    <!-- Fuente Inter -->
+    <!-- Fuente: la del sistema (San Francisco en Apple); Inter en el resto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Sistema de diseño de la app -->
+    <link rel="stylesheet" href="css/app.css">
 
     <!-- Iconos Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -39,325 +51,173 @@
 
 <body>
 
-    <!-- En Inicio el menú lateral queda desplegado -->
-    <div class="layout-dashboard">
+    <!-- BARRA SUPERIOR: marca y menú del perfil (js/sesion.js) -->
+    <header class="barra-superior">
+        <div class="barra-superior-interior">
 
-        <!-- BARRA LATERAL (menú de alumnos y docentes) -->
-        <aside class="sidebar">
-
-            <a href="inicio-usuario.html" class="sidebar-logo" aria-label="Ir al inicio">
-
-                <div class="sidebar-logo-icono">
-                    <i data-lucide="book-open"></i>
-                </div>
-
-                <div class="sidebar-logo-texto">
-                    <h2>BIBLIOTECA</h2>
-                    <p>INVALUABLE</p>
-                </div>
-
+            <a href="inicio-usuario.html" class="marca" aria-label="BiblioKennedy, ir al inicio">
+                <img src="assets/marca/logo-256.png" alt="" width="32" height="32">
+                <span>BiblioKennedy</span>
             </a>
 
-            <nav class="sidebar-nav" aria-label="Menú principal">
+            <div class="barra-acciones">
 
-                <a href="inicio-usuario.html" class="nav-item activo" aria-current="page" title="Inicio">
-                    <i data-lucide="house"></i>
-                    <span>Inicio</span>
-                </a>
+                <!-- INSTALAR LA APP (js/pwa.js): oculto hasta que el navegador lo permite -->
+                <button type="button" id="btn-instalar-app" class="boton boton-tonal boton-instalar" hidden>
+                    <i data-lucide="download"></i>
+                    <span>Instalar</span>
+                </button>
 
-                <a href="catalogo.html" class="nav-item" title="Catálogo">
-                    <i data-lucide="book"></i>
-                    <span>Catálogo</span>
-                </a>
-
-                <a href="configuracion.html" class="nav-item" title="Ajustes">
-                    <i data-lucide="settings"></i>
-                    <span>Ajustes</span>
-                </a>
-
-            </nav>
-
-        </aside>
-
-
-        <!-- CONTENIDO PRINCIPAL -->
-        <div class="contenido-principal">
-
-            <!-- ENCABEZADO SUPERIOR -->
-            <header class="encabezado-superior">
-
-                <p class="titulo-encabezado">Mi biblioteca</p>
-
-                <div class="encabezado-derecha">
-
-                    <!-- INSTALAR LA APP (PWA · js/pwa.js): oculto hasta que el navegador lo permite -->
-                    <button type="button" id="btn-instalar-app" class="boton-principal boton-instalar" hidden>
-                        <i data-lucide="download"></i>
-                        <span>Instalar app</span>
+                <div class="menu-perfil" data-menu-perfil>
+                    <button type="button" class="avatar-boton" data-abrir-menu-perfil aria-haspopup="menu" aria-expanded="false" aria-controls="menuPerfil" aria-label="Menú del perfil">
+                        <span class="avatar" data-iniciales-usuario aria-hidden="true"></span>
                     </button>
 
-                    <div class="info-fecha-hora">
-
-                        <div class="item-fecha-hora">
-                            <i data-lucide="calendar"></i>
-                            <span data-fecha-hoy></span>
+                    <div class="menu-perfil-lista" id="menuPerfil" role="menu" aria-label="Opciones del perfil" hidden>
+                        <div class="menu-perfil-cabecera">
+                            <strong data-nombre-usuario>Usuario</strong>
+                            <span data-rol-usuario>Alumno</span>
                         </div>
 
-                        <div class="item-fecha-hora">
-                            <i data-lucide="clock"></i>
-                            <span id="reloj-actual">--:--</span>
-                        </div>
+                        <a href="configuracion.html" class="menu-perfil-opcion" role="menuitem">
+                            <i data-lucide="user-round-cog"></i>
+                            <span>Mi cuenta</span>
+                        </a>
 
-                    </div>
-
-                    <!-- MENÚ DEL PERFIL (js/sesion.js) -->
-                    <div class="menu-perfil" data-menu-perfil>
-
-                        <button
-                            type="button"
-                            class="usuario-perfil"
-                            data-abrir-menu-perfil
-                            aria-haspopup="menu"
-                            aria-expanded="false"
-                            aria-controls="menuPerfil"
-                        >
-                            <span class="avatar-usuario">
-                                <i data-lucide="user-round"></i>
-                            </span>
-
-                            <span class="nombre-perfil" data-nombre-usuario>Usuario</span>
-
-                            <i data-lucide="chevron-down" class="flecha-perfil"></i>
+                        <button type="button" class="menu-perfil-opcion" role="menuitemcheckbox" aria-checked="false" data-cambiar-tema="oscuro">
+                            <i data-lucide="moon"></i>
+                            <span>Modo oscuro</span>
+                            <span class="interruptor" aria-hidden="true"></span>
                         </button>
 
-                        <div class="menu-perfil-lista" id="menuPerfil" role="menu" aria-label="Opciones del perfil" hidden>
-
-                            <div class="menu-perfil-cabecera">
-                                <strong data-nombre-usuario>Usuario</strong>
-                                <span data-rol-usuario>Alumno</span>
-                            </div>
-
-                            <a href="configuracion.html" class="menu-perfil-opcion" role="menuitem">
-                                <i data-lucide="user-cog"></i>
-                                <span class="texto-opcion">Ajustes del perfil</span>
-                            </a>
-
-                            <!-- Apariencia: el switch cambia entre luna (oscuro) y sol (claro) -->
-                            <button
-                                type="button"
-                                class="menu-perfil-opcion"
-                                role="menuitemcheckbox"
-                                aria-checked="false"
-                                aria-label="Apariencia: modo claro"
-                                data-cambiar-tema
-                            >
-                                <i data-lucide="palette"></i>
-                                <span class="texto-opcion">Apariencia</span>
-                                <span class="switch-tema" aria-hidden="true">
-                                    <i data-lucide="moon" class="switch-tema-fondo fondo-luna"></i>
-                                    <i data-lucide="sun" class="switch-tema-fondo fondo-sol"></i>
-                                    <span class="switch-tema-perilla">
-                                        <i data-lucide="moon" data-icono-tema="oscuro"></i>
-                                        <i data-lucide="sun" data-icono-tema="claro"></i>
-                                    </span>
-                                </span>
-                            </button>
-
-                            <hr class="menu-perfil-separador">
-
-                            <button type="button" class="menu-perfil-opcion peligro" role="menuitem" data-cerrar-sesion>
-                                <i data-lucide="log-out"></i>
-                                <span class="texto-opcion">Cerrar sesión</span>
-                            </button>
-
-                        </div>
-
+                        <button type="button" class="menu-perfil-opcion peligro" role="menuitem" data-cerrar-sesion>
+                            <i data-lucide="log-out"></i>
+                            <span>Cerrar sesión</span>
+                        </button>
                     </div>
-
                 </div>
 
-            </header>
+            </div>
+        </div>
+    </header>
 
+    <!-- CONTENIDO: lo completa js/inicio-usuario.js con GET /api/perfil/historial -->
+    <main class="app-contenido">
 
-            <!-- CONTENIDO: lo completa js/inicio-usuario.js con GET /api/perfil/historial -->
-            <main class="contenedor pagina-usuario">
+        <header class="titulo-grande">
+            <p class="fecha" data-fecha-hoy></p>
+            <h1>Hola, <span id="nombreSaludo">…</span></h1>
+            <p class="bajada" id="textoBienvenida">Cargando tu cuenta…</p>
+        </header>
 
-                <!-- SALUDO -->
-                <section class="bienvenida">
-                    <p class="bienvenida-colegio">Biblioteca E.E.S.T. N° 5</p>
-                    <h1>Hola, <span id="nombreSaludo">...</span></h1>
-                    <p id="textoBienvenida">Cargando tu cuenta...</p>
-                </section>
+        <!-- AVISO IMPORTANTE (suspensión, atraso o vencimiento cercano) -->
+        <div class="aviso-cuenta" id="avisoCuenta" role="alert" hidden></div>
 
-                <!-- AVISO IMPORTANTE (suspensión, atraso o vencimiento cercano) -->
-                <div class="aviso-cuenta" id="avisoCuenta" role="alert" hidden></div>
+        <div class="inicio-arriba">
 
-
-                <div class="grid-usuario">
-
-                    <!-- CREDENCIAL DIGITAL -->
-                    <section class="credencial" id="credencial" aria-labelledby="tituloCredencial">
-
-                        <div class="credencial-cabecera">
-                            <span><i data-lucide="id-card"></i> Credencial digital</span>
-                            <span class="estado-cuenta" id="estadoCuenta">—</span>
-                        </div>
-
-                        <div class="credencial-cuerpo">
-                            <div class="credencial-info">
-                                <h2 id="tituloCredencial">—</h2>
-                                <p id="credencialDetalle">—</p>
-                                <p class="credencial-dni">DNI <strong id="credencialDni">—</strong></p>
-                            </div>
-                            <div class="credencial-qr-caja" id="credencialQr"></div>
-                        </div>
-
-                        <dl class="credencial-datos" id="credencialDatos"></dl>
-
-                        <p class="credencial-pie">Mostrá esta credencial en el mostrador para retirar o devolver libros.</p>
-
-                    </section>
-
-
-                    <div class="columna-resumen">
-
-                        <!-- NÚMEROS DE MI CUENTA -->
-                        <section class="metricas-usuario" id="metricas" aria-label="Resumen de tu cuenta"></section>
-
-                        <!-- ACCESOS RÁPIDOS -->
-                        <section class="tarjeta-acciones-rapidas" aria-labelledby="titulo-acciones">
-
-                            <div class="acciones-header">
-                                <h3 id="titulo-acciones">Accesos rápidos</h3>
-                            </div>
-
-                            <div class="rejilla-acciones-mini">
-
-                                <!-- El catálogo es del Grupo 6 -->
-                                <a href="catalogo.html" class="accion-mini">
-                                    <div class="accion-mini-icono"><i data-lucide="search"></i></div>
-                                    <span>Buscar libros</span>
-                                </a>
-
-                                <a href="#devoluciones" class="accion-mini">
-                                    <div class="accion-mini-icono"><i data-lucide="book-down"></i></div>
-                                    <span>Mis devoluciones</span>
-                                </a>
-
-                                <a href="#historial" class="accion-mini">
-                                    <div class="accion-mini-icono"><i data-lucide="history"></i></div>
-                                    <span>Mi historial</span>
-                                </a>
-
-                                <a href="configuracion.html" class="accion-mini">
-                                    <div class="accion-mini-icono"><i data-lucide="user-pen"></i></div>
-                                    <span>Mis datos y contraseña</span>
-                                </a>
-
-                            </div>
-
-                        </section>
-
-                    </div>
-
+            <!-- CREDENCIAL DIGITAL -->
+            <section class="credencial" id="credencial" aria-labelledby="tituloCredencial">
+                <div class="credencial-cabecera">
+                    <span class="credencial-marca">
+                        <img src="assets/marca/logo-256.png" alt="" width="28" height="28">
+                        Credencial BiblioKennedy
+                    </span>
+                    <span class="estado" id="estadoCuenta">—</span>
                 </div>
 
-
-                <!-- DEVOLUCIONES PENDIENTES (préstamos en mi poder) -->
-                <section class="tarjeta-usuario" id="devoluciones" aria-labelledby="tituloDevoluciones">
-
-                    <div class="encabezado-prestamos">
-                        <h2 id="tituloDevoluciones">Devoluciones pendientes</h2>
-                        <span class="contador-seccion" id="contadorDevoluciones">0</span>
+                <div class="credencial-cuerpo">
+                    <div class="credencial-info">
+                        <h2 id="tituloCredencial">—</h2>
+                        <p id="credencialDetalle">—</p>
+                        <p class="credencial-dni">DNI <strong id="credencialDni">—</strong></p>
                     </div>
+                    <div id="credencialQr"></div>
+                </div>
 
-                    <ul class="lista-prestamos" id="listaDevoluciones">
-                        <li class="lista-vacia">Cargando préstamos...</li>
-                    </ul>
+                <dl class="credencial-datos" id="credencialDatos"></dl>
 
-                </section>
+                <p class="credencial-pie">Mostrala en el mostrador para retirar o devolver libros.</p>
+            </section>
 
-
-                <!-- RESERVAS PARA RETIRAR (solo si hay) -->
-                <section class="tarjeta-usuario" id="reservas" aria-labelledby="tituloReservas" hidden>
-
-                    <div class="encabezado-prestamos">
-                        <h2 id="tituloReservas">Reservas para retirar</h2>
-                        <span class="contador-seccion" id="contadorReservas">0</span>
-                    </div>
-
-                    <ul class="lista-prestamos" id="listaReservas"></ul>
-
-                </section>
-
-
-                <!-- HISTORIAL DE PRÉSTAMOS -->
-                <section class="tarjeta-prestamos" id="historial" aria-labelledby="tituloHistorial">
-
-                    <div class="encabezado-prestamos">
-                        <h2 id="tituloHistorial">Historial de préstamos</h2>
-                    </div>
-
-                    <!-- Filtros (js: data-filtro) -->
-                    <div class="filtros-historial" id="filtrosHistorial" role="group" aria-label="Filtrar historial">
-                        <button type="button" class="activo" data-filtro="todos">Todos <span data-cantidad="todos">0</span></button>
-                        <button type="button" data-filtro="reservas">Reservas <span data-cantidad="reservas">0</span></button>
-                        <button type="button" data-filtro="en_curso">En curso <span data-cantidad="en_curso">0</span></button>
-                        <button type="button" data-filtro="devueltos">Devueltos <span data-cantidad="devueltos">0</span></button>
-                        <button type="button" data-filtro="atrasos">Con atraso <span data-cantidad="atrasos">0</span></button>
-                    </div>
-
-                    <div class="contenedor-tabla">
-
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Libro</th>
-                                    <th scope="col">Retirado</th>
-                                    <th scope="col">Vencimiento</th>
-                                    <th scope="col">Devuelto</th>
-                                    <th scope="col">Estado</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="cuerpoHistorial">
-                                <tr>
-                                    <td colspan="5" class="celda-mensaje">Cargando historial...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                    </div>
-
-                </section>
-
-
-                <!-- SANCIONES (solo si tuvo alguna) -->
-                <section class="tarjeta-usuario" id="sanciones" aria-labelledby="tituloSanciones" hidden>
-
-                    <div class="encabezado-prestamos">
-                        <h2 id="tituloSanciones">Sanciones</h2>
-                    </div>
-
-                    <ul class="lista-prestamos" id="listaSanciones"></ul>
-
-                </section>
-
-            </main>
+            <!-- NÚMEROS DE MI CUENTA -->
+            <section class="metricas-usuario" id="metricas" aria-label="Resumen de tu cuenta"></section>
 
         </div>
 
-    </div>
+        <!-- DEVOLUCIONES PENDIENTES -->
+        <section class="seccion" id="devoluciones" aria-labelledby="tituloDevoluciones">
+            <div class="seccion-cabecera">
+                <h2 id="tituloDevoluciones">Para devolver</h2>
+                <span class="contador contador-seccion" id="contadorDevoluciones">0</span>
+            </div>
+            <ul class="grupo" id="listaDevoluciones">
+                <li class="lista-vacia">Cargando préstamos…</li>
+            </ul>
+        </section>
 
+        <!-- RESERVAS PARA RETIRAR (solo si hay) -->
+        <section class="seccion" id="reservas" aria-labelledby="tituloReservas" hidden>
+            <div class="seccion-cabecera">
+                <h2 id="tituloReservas">Para retirar</h2>
+                <span class="contador contador-seccion" id="contadorReservas">0</span>
+            </div>
+            <ul class="grupo" id="listaReservas"></ul>
+            <p class="pie-grupo">Tenés 48 horas para retirarlas en el mostrador.</p>
+        </section>
 
-    <!-- SESIÓN, MENÚ SEGÚN EL ROL Y ENCABEZADO -->
+        <!-- HISTORIAL -->
+        <section class="seccion" id="historial" aria-labelledby="tituloHistorial">
+            <div class="seccion-cabecera">
+                <h2 id="tituloHistorial">Historial</h2>
+                <a href="catalogo.html">Pedir otro libro</a>
+            </div>
+
+            <div class="segmentado" id="filtrosHistorial" role="group" aria-label="Filtrar historial">
+                <button type="button" class="activo" data-filtro="todos">Todos <span data-cantidad="todos">0</span></button>
+                <button type="button" data-filtro="reservas">Reservas <span data-cantidad="reservas">0</span></button>
+                <button type="button" data-filtro="en_curso">En curso <span data-cantidad="en_curso">0</span></button>
+                <button type="button" data-filtro="devueltos">Devueltos <span data-cantidad="devueltos">0</span></button>
+                <button type="button" data-filtro="atrasos">Con atraso <span data-cantidad="atrasos">0</span></button>
+            </div>
+
+            <ul class="grupo" id="cuerpoHistorial">
+                <li class="lista-vacia">Cargando historial…</li>
+            </ul>
+        </section>
+
+        <!-- SANCIONES (solo si tuvo alguna) -->
+        <section class="seccion" id="sanciones" aria-labelledby="tituloSanciones" hidden>
+            <div class="seccion-cabecera">
+                <h2 id="tituloSanciones">Sanciones</h2>
+            </div>
+            <ul class="grupo" id="listaSanciones"></ul>
+        </section>
+
+    </main>
+
+    <!-- MENÚ DE PESTAÑAS (fijo abajo, en todas las pantallas) -->
+    <nav class="tab-bar" aria-label="Menú principal">
+        <a href="inicio-usuario.html" class="tab" aria-current="page">
+            <i data-lucide="house" aria-hidden="true"></i>
+            <span>Inicio</span>
+        </a>
+        <a href="catalogo.html" class="tab">
+            <i data-lucide="library-big" aria-hidden="true"></i>
+            <span>Catálogo</span>
+        </a>
+        <a href="configuracion.html" class="tab">
+            <i data-lucide="circle-user-round" aria-hidden="true"></i>
+            <span>Cuenta</span>
+        </a>
+    </nav>
+
+    <!-- AVISO FLOTANTE -->
+    <div id="avisoFlotante" class="aviso-flotante" role="status" aria-live="polite" hidden></div>
+
     <script type="module" src="js/sesion.js"></script>
-
-    <!-- MI CUENTA: credencial, préstamos, reservas e historial -->
     <script type="module" src="js/inicio-usuario.js"></script>
 
-    <!-- ICONOS -->
-    <!-- PWA: registro del Service Worker y botón "Instalar app" -->
+    <!-- PWA: Service Worker y botón "Instalar" -->
     <script src="js/pwa.js"></script>
 
     <script>

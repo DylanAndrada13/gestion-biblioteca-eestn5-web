@@ -86,15 +86,20 @@ export const crearReservaHTML = (p) => `
         <em class="estado reserva">Para retirar</em>
     </li>`;
 
-/* --- Fila del historial --- */
+/* --- Fila del historial (lista agrupada) --- */
 export function crearFilaHistorialHTML(p) {
     const [texto, clase] = estadoPrestamo(p);
+    const fechas = p.estado === "pendiente"
+        ? `Pedido el ${fechaCorta(p.fecha_pedido)}`
+        : [`Retirado ${fechaCorta(p.fecha_entrega)}`, `vence ${fechaCorta(p.fecha_devolucion_estimada)}`,
+            p.fecha_devolucion_real ? `devuelto ${fechaCorta(p.fecha_devolucion_real)}` : ""].filter(Boolean).join(" · ");
+
     return `
-        <tr>
-            <td><strong>${escapar(p.titulo)}</strong>${p.cantidad > 1 ? `<small class="cantidad">${p.cantidad} ejemplares</small>` : ""}</td>
-            <td>${fechaCorta(p.fecha_entrega)}</td>
-            <td>${fechaCorta(p.fecha_devolucion_estimada)}</td>
-            <td>${fechaCorta(p.fecha_devolucion_real)}</td>
-            <td><span class="estado ${clase}">${texto}</span></td>
-        </tr>`;
+        <li class="prestamo fila-historial ${clase}">
+            <div class="prestamo-info">
+                <strong>${escapar(p.titulo)}${p.cantidad > 1 ? ` <span class="cantidad">· ${p.cantidad} ejemplares</span>` : ""}</strong>
+                <span>${fechas}</span>
+            </div>
+            <em class="estado ${clase}">${texto}</em>
+        </li>`;
 }

@@ -67,6 +67,7 @@ export const obtenerCursos = () => pedir("/cursos");
 // --- Libros: catálogo e inventario (Grupo 6) ---
 export const listarLibros = (filtros = {}) => pedir(`/libros?${new URLSearchParams(filtros)}`);
 export const obtenerResumenLibros = () => pedir("/libros/resumen");
+export const obtenerLibro = (id) => pedir(`/libros/${id}`);
 export const obtenerCategorias = () => pedir("/libros/categorias");
 export const registrarLibro = (datos) => pedir("/libros", "POST", datos);
 export const modificarLibro = (id, datos) => pedir(`/libros/${id}`, "PUT", datos);

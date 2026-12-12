@@ -8,7 +8,7 @@
 
 import { obtenerSesionActual } from "./api.js";
 import { obtenerToken, borrarSesion } from "./storage.js";
-import { fechaDeHoy } from "./ui.js";
+import { fechaDeHoy, iniciales } from "./ui.js";
 
 
 // 🎯 1. Nodos del DOM
@@ -25,14 +25,16 @@ const irAlLogin = () => window.location.replace("index.html");
 export function mostrarNombre(nombre, rol = "alumno") {
     document.querySelectorAll("[data-nombre-usuario]").forEach((elemento) => { elemento.textContent = nombre; });
     document.querySelectorAll("[data-rol-usuario]").forEach((elemento) => { elemento.textContent = rol.charAt(0).toUpperCase() + rol.slice(1); });
+    document.querySelectorAll("[data-iniciales-usuario]").forEach((elemento) => { elemento.textContent = iniciales(nombre); });
 }
 
 function actualizarReloj() {
-    textoFecha.textContent = fechaDeHoy();
-    textoReloj.textContent = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+    if (textoFecha) textoFecha.textContent = fechaDeHoy();
+    if (textoReloj) textoReloj.textContent = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
 }
 
 function alternarMenu(abrir) {
+    if (!menuPerfil) return;
     menuPerfil.hidden = !abrir;
     botonPerfil.setAttribute("aria-expanded", abrir);
 }
@@ -72,7 +74,7 @@ document.addEventListener("click", (evento) => {
 });
 
 document.addEventListener("keydown", (evento) => {
-    if (evento.key === "Escape" && !menuPerfil.hidden) {
+    if (evento.key === "Escape" && menuPerfil && !menuPerfil.hidden) {
         alternarMenu(false);
         botonPerfil.focus();
     }
