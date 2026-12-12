@@ -1620,3 +1620,28 @@ select.entrada {
 .chip span { border: 1px solid var(--separador); box-shadow: none; }
 
 .chip input:checked + span { border-color: transparent; }
+
+
+/* =========================================================
+   24. LOGO SOBRE PLACA BLANCA
+   El escudo es azul y rojo sobre blanco: en el azul noche se
+   perdería, así que siempre va sobre su placa (como un ícono de app).
+========================================================= */
+
+.marca img,
+.acceso-cabecera img,
+.pie-app img {
+    background: #ffffff;
+    object-fit: contain;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 18px rgba(0, 0, 0, .25);
+}
+
+.marca img { width: 34px; height: 34px; padding: 3px; border-radius: 9px; }
+
+.acceso-cabecera img { width: 104px; height: 104px; padding: 10px; border-radius: 26px; }
+
+.pie-app img { width: 48px; height: 48px; padding: 5px; border-radius: 13px; opacity: 1; }
+
+.modo-claro .marca img,
+.modo-claro .acceso-cabecera img,
+.modo-claro .pie-app img { box-shadow: 0 0 0 1px var(--separador), 0 6px 18px rgba(15, 23, 42, .08); }
